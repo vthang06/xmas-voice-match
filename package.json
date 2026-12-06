@@ -8,7 +8,7 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.js",
     "emulators": "firebase emulators:start --project demo-leu1 --only firestore"
   },
   "dependencies": {
