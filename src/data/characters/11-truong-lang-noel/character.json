@@ -1,0 +1,30 @@
+{
+  "id": "truong-lang-noel",
+  "order": 11,
+  "note": "do",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Trưởng làng Noel",
+    "en": "Village Chief"
+  },
+  "desc": {
+    "vi": "Mở miệng là cả làng bắt tay vào trang trí.",
+    "en": "One word and the whole village starts decorating."
+  },
+  "song": {
+    "title": "Hall of Fame",
+    "artist": "The Script"
+  },
+  "vibe": {
+    "celeb": "Steve Jobs",
+    "why": {
+      "vi": "Rõ ràng, thuyết phục, nói tới đâu người nghe tin tới đó",
+      "en": "Clear and convincing, people believe every word"
+    }
+  },
+  "quip": {
+    "vi": "Cả làng ơi, trang trí thôi!",
+    "en": "Everyone, time to decorate!"
+  }
+}

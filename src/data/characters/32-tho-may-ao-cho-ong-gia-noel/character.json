@@ -1,0 +1,30 @@
+{
+  "id": "tho-may-ao-cho-ong-gia-noel",
+  "order": 32,
+  "note": "la-thang",
+  "mode": "minor",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Thợ may áo cho Ông già Noel",
+    "en": "Santa's Tailor"
+  },
+  "desc": {
+    "vi": "Thanh lịch, có gu, bộ áo đỏ nổi tiếng là tác phẩm của bạn.",
+    "en": "Elegant with great taste, the famous red suit is your work."
+  },
+  "song": {
+    "title": "Vogue",
+    "artist": "Madonna"
+  },
+  "vibe": {
+    "celeb": "Victoria Beckham",
+    "why": {
+      "vi": "Thanh lịch, ít nói mà có gu",
+      "en": "Elegant, quiet, full of style"
+    }
+  },
+  "quip": {
+    "vi": "Áo đỏ này do tôi may đấy.",
+    "en": "I made that red suit."
+  }
+}

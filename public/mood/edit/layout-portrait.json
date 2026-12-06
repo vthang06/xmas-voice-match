@@ -1,0 +1,354 @@
+[
+  {
+    "id": "shelf",
+    "src": "/mood/edit/acc/shelf.png",
+    "x": 250,
+    "y": 2690,
+    "s": 0.95,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "stall",
+    "src": "/mood/edit/acc/stall.png",
+    "x": 1360,
+    "y": 2800,
+    "s": 0.95,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "house-group",
+    "src": "/mood/edit/acc/house-group.png",
+    "x": 1055,
+    "y": 1873,
+    "s": 0.78,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "title",
+    "src": "/mood/edit/title.png",
+    "x": 799,
+    "y": 553,
+    "s": 1.03,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "hat",
+    "src": "/mood/edit/hat.png",
+    "x": 255,
+    "y": 342,
+    "s": 0.865,
+    "r": -26.5,
+    "on": true
+  },
+  {
+    "id": "bow",
+    "src": "/mood/edit/bow.png",
+    "x": 1295,
+    "y": 614,
+    "s": 0.58,
+    "r": -10,
+    "on": true
+  },
+  {
+    "id": "tree",
+    "src": "/mood/edit/acc/tree.png",
+    "x": 140,
+    "y": 2350,
+    "s": 0.45,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "tree#2",
+    "src": "/mood/edit/acc/tree.png",
+    "x": 1531,
+    "y": 2530,
+    "s": 0.42,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "snowman",
+    "src": "/mood/edit/acc/snowman.png",
+    "x": 560,
+    "y": 2980,
+    "s": 0.42,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "snow-house-red",
+    "src": "/mood/edit/acc/snow-house-red.png",
+    "x": 330,
+    "y": 2400,
+    "s": 0.38,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "cajun-table",
+    "src": "/mood/edit/acc/cajun-table.png",
+    "x": 1180,
+    "y": 3050,
+    "s": 0.4,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "teaser",
+    "box": true,
+    "x": 702,
+    "y": 1728,
+    "s": 0.78,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "start",
+    "box": "start",
+    "x": 827,
+    "y": 912,
+    "s": 1.47,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "counter",
+    "box": "counter",
+    "x": 837,
+    "y": 1105,
+    "s": 1.5,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "lanes",
+    "lanes": [
+      2480,
+      2630,
+      2780,
+      2940,
+      3100
+    ]
+  },
+  {
+    "id": "bells",
+    "src": "/mood/edit/acc/bells.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "bags",
+    "src": "/mood/edit/acc/bags.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "stage",
+    "src": "/mood/edit/acc/stage.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-arch",
+    "src": "/mood/edit/acc/gnome-arch.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "house",
+    "src": "/mood/edit/acc/house.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "window-open",
+    "src": "/mood/edit/acc/window-open.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "window-gnome",
+    "src": "/mood/edit/acc/window-gnome.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "xmas-title",
+    "src": "/mood/edit/acc/xmas-title.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "join-now",
+    "src": "/mood/edit/acc/join-now.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "pill-button",
+    "src": "/mood/edit/acc/pill-button.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "sparkle-1",
+    "src": "/mood/edit/acc/sparkle-1.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "sparkle-2",
+    "src": "/mood/edit/acc/sparkle-2.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "sparkle-3",
+    "src": "/mood/edit/acc/sparkle-3.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "snow-house-blue",
+    "src": "/mood/edit/acc/snow-house-blue.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "snow-house-green",
+    "src": "/mood/edit/acc/snow-house-green.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "santa-sign",
+    "src": "/mood/edit/acc/santa-sign.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "kicker",
+    "box": "kicker",
+    "x": 810,
+    "y": 1255,
+    "s": 1.25,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "logo-b",
+    "src": "/mood/edit/acc/logo-b.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-blue",
+    "src": "/mood/edit/acc/gnome-blue.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-pink",
+    "src": "/mood/edit/acc/gnome-pink.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-red",
+    "src": "/mood/edit/acc/gnome-red.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-yellow",
+    "src": "/mood/edit/acc/gnome-yellow.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-green",
+    "src": "/mood/edit/acc/gnome-green.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "scan",
+    "box": "scan",
+    "x": 363,
+    "y": 1250,
+    "s": 1,
+    "r": 0,
+    "on": false
+  }
+]

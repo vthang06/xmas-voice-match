@@ -1,0 +1,30 @@
+{
+  "id": "bep-truong-tiec-giang-sinh",
+  "order": 23,
+  "note": "fa-thang",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Bếp trưởng tiệc Giáng Sinh",
+    "en": "Christmas Feast Chef"
+  },
+  "desc": {
+    "vi": "Vừa nướng gà tây vừa hô \"Ra món!\", nghe đã thấy đói.",
+    "en": "Roasting the turkey and shouting \"Order up!\", everyone's hungry already."
+  },
+  "song": {
+    "title": "Sugar",
+    "artist": "Maroon 5"
+  },
+  "vibe": {
+    "celeb": "Gordon Ramsay",
+    "why": {
+      "vi": "Nhiệt huyết, dứt khoát, nói là làm",
+      "en": "Passionate and decisive"
+    }
+  },
+  "quip": {
+    "vi": "Ra món! Gà tây nóng hổi đây!",
+    "en": "Order up! Hot roast turkey!"
+  }
+}

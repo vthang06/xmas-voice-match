@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dev-dist/
+.env
+.env.local
+.firebase/
+*.log
+
+# tài liệu nội bộ khách hàng & bản nháp — không đưa lên repo công khai
+*.pdf
+leu1-web-mau-house-of-holiday.html
+tools/backup/
+.DS_Store
+.playwright-cli/
+.claude/

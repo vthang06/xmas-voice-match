@@ -1,0 +1,30 @@
+{
+  "id": "nguoi-tuyet",
+  "order": 13,
+  "note": "do-thang",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Người tuyết",
+    "en": "Snowman"
+  },
+  "desc": {
+    "vi": "Vui tính, dễ gần, mũi cà rốt lúc nào cũng hếch lên cười.",
+    "en": "Friendly and fun, carrot nose always up in a smile."
+  },
+  "song": {
+    "title": "Frosty the Snowman",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Sơn Tùng M-TP",
+    "why": {
+      "vi": "Tươi, trẻ, đi đâu cũng có người nhận ra",
+      "en": "Fresh and young, recognized everywhere"
+    }
+  },
+  "quip": {
+    "vi": "Mũi cà rốt của tôi đẹp không?",
+    "en": "Like my carrot nose?"
+  }
+}

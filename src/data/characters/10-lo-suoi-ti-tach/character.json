@@ -1,0 +1,30 @@
+{
+  "id": "lo-suoi-ti-tach",
+  "order": 10,
+  "note": "si-tram",
+  "mode": "minor",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Lò sưởi tí tách",
+    "en": "Crackling Fireplace"
+  },
+  "desc": {
+    "vi": "Đều đều, ấm áp, nghe xong muốn ngồi lại thêm chút nữa.",
+    "en": "Steady and cozy, everyone wants to stay a little longer."
+  },
+  "song": {
+    "title": "The Christmas Song",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Hà Anh Tuấn",
+    "why": {
+      "vi": "Ấm, nhẹ, nghe như một buổi tối bình yên",
+      "en": "Warm and gentle, like a peaceful evening"
+    }
+  },
+  "quip": {
+    "vi": "Tí tách… ngồi lại thêm chút đi.",
+    "en": "Crackle… stay a little longer."
+  }
+}

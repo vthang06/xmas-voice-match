@@ -1,0 +1,30 @@
+{
+  "id": "keo-gay",
+  "order": 37,
+  "note": "re-cao",
+  "mode": "major",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Kẹo gậy",
+    "en": "Candy Cane"
+  },
+  "desc": {
+    "vi": "Cao vút, ngọt lịm, phiên bản giọng của đường phèn.",
+    "en": "High and super sweet, the voice version of sugar."
+  },
+  "song": {
+    "title": "We Wish You a Merry Christmas",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Amee",
+    "why": {
+      "vi": "Ngọt, teen, nghe là thấy tuổi trẻ",
+      "en": "Sweet and youthful"
+    }
+  },
+  "quip": {
+    "vi": "Ngọt lịm, cao vút, là tôi đây!",
+    "en": "Sweet and tall, that's me!"
+  }
+}

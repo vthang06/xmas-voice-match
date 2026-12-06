@@ -1,0 +1,30 @@
+{
+  "id": "ca-si",
+  "order": 27,
+  "note": "sol-thang",
+  "mode": "major",
+  "rarityPct": 4,
+  "name": {
+    "vi": "Ca sĩ",
+    "en": "Carol Singer"
+  },
+  "desc": {
+    "vi": "Đi từng nhà hát mừng Giáng Sinh, cửa nào cũng mở.",
+    "en": "Singing door to door, and every door opens."
+  },
+  "song": {
+    "title": "Shallow",
+    "artist": "Lady Gaga & Bradley Cooper"
+  },
+  "vibe": {
+    "celeb": "Hồ Ngọc Hà",
+    "why": {
+      "vi": "Cuốn hút, có lực, đứng đâu cũng nổi bật",
+      "en": "Captivating and powerful"
+    }
+  },
+  "quip": {
+    "vi": "Hát cùng tôi một bài nhé?",
+    "en": "Sing a carol with me?"
+  }
+}

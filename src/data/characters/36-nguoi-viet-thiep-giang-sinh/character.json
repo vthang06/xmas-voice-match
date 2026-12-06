@@ -1,0 +1,30 @@
+{
+  "id": "nguoi-viet-thiep-giang-sinh",
+  "order": 36,
+  "note": "do-cao",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Người viết thiệp Giáng Sinh",
+    "en": "Christmas Card Writer"
+  },
+  "desc": {
+    "vi": "Câu chúc nào qua tay bạn cũng thành thơ.",
+    "en": "Every wish you write turns into poetry."
+  },
+  "song": {
+    "title": "Perfect",
+    "artist": "Ed Sheeran"
+  },
+  "vibe": {
+    "celeb": "IU",
+    "why": {
+      "vi": "Mềm, nhẹ, câu nào cũng như lời thủ thỉ",
+      "en": "Soft and gentle, like a whisper"
+    }
+  },
+  "quip": {
+    "vi": "Viết tặng bạn một câu chúc nhé.",
+    "en": "Let me write you a wish."
+  }
+}

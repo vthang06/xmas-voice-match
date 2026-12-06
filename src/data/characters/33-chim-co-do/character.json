@@ -1,0 +1,30 @@
+{
+  "id": "chim-co-do",
+  "order": 33,
+  "note": "si",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Chim cổ đỏ",
+    "en": "Robin"
+  },
+  "desc": {
+    "vi": "Líu lo suốt ngày, là loài chim báo mùa đông về.",
+    "en": "Chirping all day, the bird that announces winter."
+  },
+  "song": {
+    "title": "Feliz Navidad",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Ariana Grande",
+    "why": {
+      "vi": "Cao, trong, líu lo đầy năng lượng",
+      "en": "High, clear, full of energy"
+    }
+  },
+  "quip": {
+    "vi": "Líu lo! Mùa đông về rồi!",
+    "en": "Tweet! Winter is here!"
+  }
+}

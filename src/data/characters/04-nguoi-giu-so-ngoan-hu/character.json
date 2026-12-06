@@ -1,0 +1,30 @@
+{
+  "id": "nguoi-giu-so-ngoan-hu",
+  "order": 4,
+  "note": "sol-tram",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Người giữ Sổ Ngoan – Hư",
+    "en": "Keeper of the Naughty & Nice List"
+  },
+  "desc": {
+    "vi": "Nói chậm, nói ít, ai ngoan ai hư đều nằm trong sổ.",
+    "en": "Slow and few words, but who's naughty or nice is all in your book."
+  },
+  "song": {
+    "title": "What a Wonderful World",
+    "artist": "Louis Armstrong"
+  },
+  "vibe": {
+    "celeb": "Leonard Cohen",
+    "why": {
+      "vi": "Trầm, chậm, câu nào cũng như có triết lý",
+      "en": "Deep and slow, every line sounds like wisdom"
+    }
+  },
+  "quip": {
+    "vi": "Tên bạn… ở trang ngoan. Tạm thời.",
+    "en": "Your name's on the Nice page. For now."
+  }
+}

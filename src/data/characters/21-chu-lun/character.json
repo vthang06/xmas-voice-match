@@ -1,0 +1,30 @@
+{
+  "id": "chu-lun",
+  "order": 21,
+  "note": "fa",
+  "mode": "major",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Chú lùn",
+    "en": "Little Elf"
+  },
+  "desc": {
+    "vi": "Tinh nghịch, lanh chanh, hay giấu quà của người khác.",
+    "en": "Playful and cheeky, loves hiding other people's gifts."
+  },
+  "song": {
+    "title": "Rockin' Around the Christmas Tree",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Ninh Dương Lan Ngọc",
+    "why": {
+      "vi": "Tinh nghịch, lém lỉnh, nói là thấy vui",
+      "en": "Playful and witty, always fun"
+    }
+  },
+  "quip": {
+    "vi": "Suỵt, đừng nói tôi giấu quà nhé!",
+    "en": "Shh, don't tell I hid the gifts!"
+  }
+}

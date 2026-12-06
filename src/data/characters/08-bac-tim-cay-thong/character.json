@@ -1,0 +1,30 @@
+{
+  "id": "bac-tim-cay-thong",
+  "order": 8,
+  "note": "la-thang-tram",
+  "mode": "minor",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Bác tìm cây thông",
+    "en": "Pine Tree Finder"
+  },
+  "desc": {
+    "vi": "Lặng lẽ vào rừng, mang về cây thông đẹp nhất làng.",
+    "en": "Quietly walks into the forest and brings home the best tree in the village."
+  },
+  "song": {
+    "title": "Eye of the Tiger",
+    "artist": "Survivor"
+  },
+  "vibe": {
+    "celeb": "Keanu Reeves",
+    "why": {
+      "vi": "Trầm, ít lời, điềm tĩnh đến lạ",
+      "en": "Deep, few words, surprisingly calm"
+    }
+  },
+  "quip": {
+    "vi": "Cây thông đẹp nhất là cây này!",
+    "en": "Found the prettiest pine!"
+  }
+}

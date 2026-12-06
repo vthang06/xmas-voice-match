@@ -1,0 +1,30 @@
+{
+  "id": "chu-lun-quan-xuong",
+  "order": 17,
+  "note": "re-thang",
+  "mode": "major",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Chú lùn quản xưởng",
+    "en": "Workshop Elf Boss"
+  },
+  "desc": {
+    "vi": "Giọng điều phối cả xưởng quà: \"Nhanh lên, còn 3 ngày nữa!\"",
+    "en": "Runs the gift workshop: \"Hurry, 3 days left!\""
+  },
+  "song": {
+    "title": "A Holly Jolly Christmas",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Jimmy Fallon",
+    "why": {
+      "vi": "Lanh lợi, hoạt ngôn, kéo không khí lên liền",
+      "en": "Quick-witted and chatty, lifts the mood instantly"
+    }
+  },
+  "quip": {
+    "vi": "Nhanh lên, còn 3 ngày nữa!",
+    "en": "Hurry, only 3 days left!"
+  }
+}

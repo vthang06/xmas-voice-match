@@ -1,0 +1,30 @@
+{
+  "id": "tien-anh-sao",
+  "order": 40,
+  "note": "mi-cao",
+  "mode": "minor",
+  "rarityPct": 1,
+  "name": {
+    "vi": "Tiên Ánh Sao",
+    "en": "Starlight Fairy"
+  },
+  "desc": {
+    "vi": "Thanh thoát, nhẹ như ánh sao trên ngọn thông. Rất ít người có.",
+    "en": "Graceful and light as starlight on a pine tree. Very rare."
+  },
+  "song": {
+    "title": "A Thousand Years",
+    "artist": "Christina Perri"
+  },
+  "vibe": {
+    "celeb": "Celine Dion",
+    "why": {
+      "vi": "Thanh thoát, bay bổng, chạm tới nốt cao nhất",
+      "en": "Graceful and soaring, reaches the highest notes"
+    }
+  },
+  "quip": {
+    "vi": "Ước một điều với ánh sao đi.",
+    "en": "Make a wish on starlight."
+  }
+}

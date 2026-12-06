@@ -1,0 +1,43 @@
+{
+  "_ghiChu": "Thông số vận hành (brief mục 8, 11). Sửa ở đây, không cần đụng code.",
+  "record": {
+    "seconds": 5,
+    "echoCancellation": false,
+    "autoGainControl": false,
+    "noiseSuppression": true
+  },
+  "analysis": {
+    "frameSize": 2048,
+    "hopSize": 1024,
+    "rmsMin": 0.01,
+    "noiseFloorFactor": 2.5,
+    "clarityMin": 0.85,
+    "fMin": 70,
+    "fMax": 500,
+    "outlierSemitones": 12,
+    "minFrames": 12,
+    "majorSdSemitones": 2.5
+  },
+  "rarity": {
+    "realAfterPlays": 300,
+    "minPct": 1
+  },
+  "flow": {
+    "idleSeconds": 45,
+    "resultSeconds": 30,
+    "idleWarnSeconds": 10,
+    "teaserEveryMs": 3000,
+    "countdownFrom": 3,
+    "celebDelayMs": 1400
+  },
+  "sound": {
+    "countdownDing": true,
+    "volume": 0.18
+  },
+  "event": {
+    "hashtag": "#BVillage",
+    "brandTag": "B.FAIR",
+    "publicUrl": "https://vthang06.github.io/xmas-voice-match/",
+    "giftPrefix": "L1-"
+  }
+}

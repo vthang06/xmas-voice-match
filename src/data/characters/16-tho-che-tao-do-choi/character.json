@@ -1,0 +1,30 @@
+{
+  "id": "tho-che-tao-do-choi",
+  "order": 16,
+  "note": "re",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Thợ chế tạo đồ chơi",
+    "en": "Toy Maker"
+  },
+  "desc": {
+    "vi": "Bình tĩnh, khéo tay, món quà nào hỏng cũng sửa được.",
+    "en": "Calm and handy, you can fix any broken gift."
+  },
+  "song": {
+    "title": "Counting Stars",
+    "artist": "OneRepublic"
+  },
+  "vibe": {
+    "celeb": "Bill Gates",
+    "why": {
+      "vi": "Bình tĩnh, logic, giải thích gì cũng dễ hiểu",
+      "en": "Calm and logical, explains anything clearly"
+    }
+  },
+  "quip": {
+    "vi": "Đưa đây, tôi sửa được hết.",
+    "en": "Hand it over, I can fix it."
+  }
+}

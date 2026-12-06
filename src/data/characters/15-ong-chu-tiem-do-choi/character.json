@@ -1,0 +1,30 @@
+{
+  "id": "ong-chu-tiem-do-choi",
+  "order": 15,
+  "note": "re",
+  "mode": "major",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Ông chủ tiệm đồ chơi",
+    "en": "Toy Shop Owner"
+  },
+  "desc": {
+    "vi": "Nói chuyện 5 phút, bán hết nửa kho quà.",
+    "en": "Five minutes of chat, half the gift stock is sold."
+  },
+  "song": {
+    "title": "Uptown Funk",
+    "artist": "Mark Ronson ft. Bruno Mars"
+  },
+  "vibe": {
+    "celeb": "Warren Buffett",
+    "why": {
+      "vi": "Chậm rãi mà chắc, nói gì cũng có lời",
+      "en": "Calm and sure, every word pays off"
+    }
+  },
+  "quip": {
+    "vi": "Quà xịn đây, giá Noel đây!",
+    "en": "Great gifts, Christmas prices!"
+  }
+}

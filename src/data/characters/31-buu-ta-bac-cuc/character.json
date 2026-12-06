@@ -1,0 +1,30 @@
+{
+  "id": "buu-ta-bac-cuc",
+  "order": 31,
+  "note": "la-thang",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Bưu tá Bắc Cực",
+    "en": "North Pole Postman"
+  },
+  "desc": {
+    "vi": "Ngày nhận cả nghìn lá thư, đi đâu cũng có chuyện để kể.",
+    "en": "A thousand letters a day, always a story to tell."
+  },
+  "song": {
+    "title": "Shake It Off",
+    "artist": "Taylor Swift"
+  },
+  "vibe": {
+    "celeb": "Lisa (BLACKPINK)",
+    "why": {
+      "vi": "Năng động, cuốn hút, ai nhìn cũng thích",
+      "en": "Energetic and magnetic"
+    }
+  },
+  "quip": {
+    "vi": "Có thư cho bạn đây!",
+    "en": "Got a letter for you!"
+  }
+}

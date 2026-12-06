@@ -1,0 +1,30 @@
+{
+  "id": "ba-noel",
+  "order": 22,
+  "note": "fa",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Bà Noel",
+    "en": "Mrs. Claus"
+  },
+  "desc": {
+    "vi": "Dịu dàng mà có uy, Ông già Noel cũng phải nghe lời.",
+    "en": "Gentle but firm, even Santa listens to you."
+  },
+  "song": {
+    "title": "White Christmas",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Meryl Streep",
+    "why": {
+      "vi": "Dịu dàng mà có uy, ai cũng nể",
+      "en": "Gentle yet commanding, respected by all"
+    }
+  },
+  "quip": {
+    "vi": "Ông ấy nghe lời tôi đấy.",
+    "en": "Santa listens to me, you know."
+  }
+}

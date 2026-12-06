@@ -1,0 +1,30 @@
+{
+  "id": "ong-gia-noel",
+  "order": 1,
+  "note": "fa-tram",
+  "mode": "major",
+  "rarityPct": 1,
+  "name": {
+    "vi": "Ông già Noel",
+    "en": "Santa Claus"
+  },
+  "desc": {
+    "vi": "Một tiếng \"hô hô hô\" là cả làng quay lại nhìn.",
+    "en": "One \"ho ho ho\" and the whole village turns around."
+  },
+  "song": {
+    "title": "Santa Claus Is Coming to Town",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Morgan Freeman",
+    "why": {
+      "vi": "Giọng kể chuyện trầm ấm, nghe là tin ngay",
+      "en": "A warm storytelling voice you trust instantly"
+    }
+  },
+  "quip": {
+    "vi": "Hô hô hô! Năm nay bạn ngoan chứ?",
+    "en": "Ho ho ho! Been good this year?"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "thien-than-nho",
+  "order": 34,
+  "note": "si",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Thiên thần nhỏ",
+    "en": "Little Angel"
+  },
+  "desc": {
+    "vi": "Trong trẻo như tiếng thánh ca lúc nửa đêm.",
+    "en": "Pure as a midnight carol."
+  },
+  "song": {
+    "title": "Hark! The Herald Angels Sing",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Bích Phương",
+    "why": {
+      "vi": "Ngọt, trong trẻo, dễ thương hết sức",
+      "en": "Sweet, clear and adorable"
+    }
+  },
+  "quip": {
+    "vi": "Chúc bạn một đêm an lành.",
+    "en": "Wishing you a peaceful night."
+  }
+}

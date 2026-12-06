@@ -1,0 +1,30 @@
+{
+  "id": "bac-tho-banh-gung",
+  "order": 9,
+  "note": "si-tram",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Bác thợ bánh gừng",
+    "en": "Gingerbread Baker"
+  },
+  "desc": {
+    "vi": "Vừa nói vừa cười, giọng thơm mùi quế mới ra lò.",
+    "en": "Laughs while talking, a voice that smells of fresh cinnamon."
+  },
+  "song": {
+    "title": "Jingle Bell Rock",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Jack Black",
+    "why": {
+      "vi": "Vui nhộn, nhiều năng lượng, nói là muốn cười",
+      "en": "Funny and full of energy"
+    }
+  },
+  "quip": {
+    "vi": "Bánh gừng mới ra lò, thơm chưa?",
+    "en": "Fresh gingerbread, smell that?"
+  }
+}

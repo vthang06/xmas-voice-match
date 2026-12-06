@@ -1,0 +1,30 @@
+{
+  "id": "bac-lai-xe-truot-tuyet",
+  "order": 7,
+  "note": "la-thang-tram",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Bác lái xe trượt tuyết",
+    "en": "Sleigh Driver"
+  },
+  "desc": {
+    "vi": "Giữa bão tuyết vẫn hô được \"Bám chắc nhé!\"",
+    "en": "Even in a snowstorm: \"Hold on tight!\""
+  },
+  "song": {
+    "title": "Sailing",
+    "artist": "Rod Stewart"
+  },
+  "vibe": {
+    "celeb": "Hugh Jackman",
+    "why": {
+      "vi": "Khỏe khoắn, vang, đầy năng lượng chỉ huy",
+      "en": "Strong, ringing, full of command"
+    }
+  },
+  "quip": {
+    "vi": "Bám chắc nhé, sắp vào cua!",
+    "en": "Hold on, sharp turn ahead!"
+  }
+}

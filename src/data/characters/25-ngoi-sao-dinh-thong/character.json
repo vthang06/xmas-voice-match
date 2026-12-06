@@ -1,0 +1,30 @@
+{
+  "id": "ngoi-sao-dinh-thong",
+  "order": 25,
+  "note": "sol",
+  "mode": "major",
+  "rarityPct": 4,
+  "name": {
+    "vi": "Ngôi sao đỉnh thông",
+    "en": "Treetop Star"
+  },
+  "desc": {
+    "vi": "Sáng rực, vừa cất tiếng là mọi người ngước lên.",
+    "en": "Shining bright, everyone looks up when you speak."
+  },
+  "song": {
+    "title": "All I Want for Christmas Is You",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Mariah Carey",
+    "why": {
+      "vi": "Nữ hoàng mùa Giáng Sinh, giọng sáng rực",
+      "en": "The queen of Christmas, a sparkling voice"
+    }
+  },
+  "quip": {
+    "vi": "Nhìn lên đây nè, lấp lánh chưa?",
+    "en": "Look up! Am I sparkly?"
+  }
+}

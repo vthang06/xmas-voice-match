@@ -1,0 +1,30 @@
+{
+  "id": "cu-tuyet",
+  "order": 14,
+  "note": "do-thang",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Cú tuyết",
+    "en": "Snowy Owl"
+  },
+  "desc": {
+    "vi": "Nói ít mà chắc, câu nào ra câu đó.",
+    "en": "Few words, but every one counts."
+  },
+  "song": {
+    "title": "Bài Thánh Ca Buồn",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Benedict Cumberbatch",
+    "why": {
+      "vi": "Trầm, sắc, mỗi chữ đều có chủ đích",
+      "en": "Deep and sharp, every word on purpose"
+    }
+  },
+  "quip": {
+    "vi": "Hú… nói ít, hiểu nhiều.",
+    "en": "Hoo… say less, know more."
+  }
+}

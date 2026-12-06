@@ -1,0 +1,30 @@
+{
+  "id": "co-ban-cacao-nong",
+  "order": 26,
+  "note": "sol",
+  "mode": "minor",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Cô bán cacao nóng",
+    "en": "Hot Cocoa Seller"
+  },
+  "desc": {
+    "vi": "Ngọt và ấm, nghe một câu là thấy tay đỡ lạnh.",
+    "en": "Sweet and warm, one sentence warms cold hands."
+  },
+  "song": {
+    "title": "Let It Snow! Let It Snow! Let It Snow!",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Mỹ Tâm",
+    "why": {
+      "vi": "Ngọt, ấm, nghe là thấy gần gũi",
+      "en": "Sweet and warm, feels like home"
+    }
+  },
+  "quip": {
+    "vi": "Cacao nóng cho đôi tay lạnh!",
+    "en": "Hot cocoa for cold hands!"
+  }
+}

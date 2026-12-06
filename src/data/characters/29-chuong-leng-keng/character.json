@@ -1,0 +1,30 @@
+{
+  "id": "chuong-leng-keng",
+  "order": 29,
+  "note": "la",
+  "mode": "major",
+  "rarityPct": 4,
+  "name": {
+    "vi": "Chuông leng keng",
+    "en": "Jingle Bell"
+  },
+  "desc": {
+    "vi": "Giòn tan, vui tai, đi đến đâu rộn ràng đến đó.",
+    "en": "Crisp and cheerful, brings joy wherever it goes."
+  },
+  "song": {
+    "title": "Jingle Bells",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Hòa Minzy",
+    "why": {
+      "vi": "Giòn tan, vui tươi, nói chuyện là rộn ràng",
+      "en": "Crisp, bright and lively"
+    }
+  },
+  "quip": {
+    "vi": "Leng keng, leng keng, vui quá!",
+    "en": "Jingle jingle, what fun!"
+  }
+}

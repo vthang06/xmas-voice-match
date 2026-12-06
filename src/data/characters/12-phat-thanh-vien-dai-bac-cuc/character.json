@@ -1,0 +1,30 @@
+{
+  "id": "phat-thanh-vien-dai-bac-cuc",
+  "order": 12,
+  "note": "do",
+  "mode": "minor",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Phát thanh viên Đài Bắc Cực",
+    "en": "North Pole Radio Host"
+  },
+  "desc": {
+    "vi": "Đêm 24 đọc tin \"Ông già Noel đang bay tới đâu rồi\".",
+    "en": "On Christmas Eve, you report where Santa is flying right now."
+  },
+  "song": {
+    "title": "Fly Me to the Moon",
+    "artist": "Frank Sinatra"
+  },
+  "vibe": {
+    "celeb": "Đen Vâu",
+    "why": {
+      "vi": "Đều, mộc, chill như một bản nhạc khuya",
+      "en": "Even, natural, chill like late-night music"
+    }
+  },
+  "quip": {
+    "vi": "Tin nóng: Ông già Noel sắp tới!",
+    "en": "Breaking: Santa's on his way!"
+  }
+}

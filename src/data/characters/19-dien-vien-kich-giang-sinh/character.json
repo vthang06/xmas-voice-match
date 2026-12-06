@@ -1,0 +1,30 @@
+{
+  "id": "dien-vien-kich-giang-sinh",
+  "order": 19,
+  "note": "mi",
+  "mode": "major",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Diễn viên kịch Giáng Sinh",
+    "en": "Christmas Play Actor"
+  },
+  "desc": {
+    "vi": "Vai nào trong vở kịch đêm Noel cũng diễn được.",
+    "en": "You can play any role in the Christmas Eve play."
+  },
+  "song": {
+    "title": "This Is Me",
+    "artist": "The Greatest Showman"
+  },
+  "vibe": {
+    "celeb": "Leonardo DiCaprio",
+    "why": {
+      "vi": "Biến hóa, giàu cảm xúc, câu nào cũng có \"nghề\"",
+      "en": "Versatile and full of emotion"
+    }
+  },
+  "quip": {
+    "vi": "Vai nào tôi cũng diễn được!",
+    "en": "I can play any role!"
+  }
+}

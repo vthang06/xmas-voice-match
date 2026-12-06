@@ -1,0 +1,25 @@
+{
+  "_ghiChu": "20 nốt xếp từ trầm đến cao (brief mục 8). Giọng có cao độ trung vị nhỏ hơn maxHz thì thuộc nốt đó. Nốt cuối không có maxHz (từ 311 Hz trở lên).",
+  "notes": [
+    { "id": "fa-tram",       "vi": "Fa trầm",       "en": "Low F",  "maxHz": 93 },
+    { "id": "sol-tram",      "vi": "Sol trầm",      "en": "Low G",  "maxHz": 104 },
+    { "id": "la-tram",       "vi": "La trầm",       "en": "Low A",  "maxHz": 113 },
+    { "id": "la-thang-tram", "vi": "La thăng trầm", "en": "Low A#", "maxHz": 120 },
+    { "id": "si-tram",       "vi": "Si trầm",       "en": "Low B",  "maxHz": 127 },
+    { "id": "do",            "vi": "Đô",            "en": "C",      "maxHz": 135 },
+    { "id": "do-thang",      "vi": "Đô thăng",      "en": "C#",     "maxHz": 143 },
+    { "id": "re",            "vi": "Rê",            "en": "D",      "maxHz": 151 },
+    { "id": "re-thang",      "vi": "Rê thăng",      "en": "D#",     "maxHz": 160 },
+    { "id": "mi",            "vi": "Mi",            "en": "E",      "maxHz": 170 },
+    { "id": "fa",            "vi": "Fa",            "en": "F",      "maxHz": 180 },
+    { "id": "fa-thang",      "vi": "Fa thăng",      "en": "F#",     "maxHz": 190 },
+    { "id": "sol",           "vi": "Sol",           "en": "G",      "maxHz": 202 },
+    { "id": "sol-thang",     "vi": "Sol thăng",     "en": "G#",     "maxHz": 214 },
+    { "id": "la",            "vi": "La",            "en": "A",      "maxHz": 227 },
+    { "id": "la-thang",      "vi": "La thăng",      "en": "A#",     "maxHz": 240 },
+    { "id": "si",            "vi": "Si",            "en": "B",      "maxHz": 254 },
+    { "id": "do-cao",        "vi": "Đô cao",        "en": "High C", "maxHz": 277 },
+    { "id": "re-cao",        "vi": "Rê cao",        "en": "High D", "maxHz": 311 },
+    { "id": "mi-cao",        "vi": "Mi cao",        "en": "High E", "maxHz": null }
+  ]
+}

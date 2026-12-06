@@ -1,0 +1,319 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chỉnh poster màn chờ</title>
+<style>
+  :root { --ink: #4A2C1C; --red: #B83A3A; --cream: #F4E6D0; --snow: #FFFDF8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: var(--ink); background: #E9DCC8; display: grid; grid-template-columns: 1fr 300px; height: 100vh; }
+  .stage { position: relative; overflow: hidden; display: grid; place-items: center; padding: 16px; }
+  canvas { max-width: 100%; max-height: calc(100vh - 32px); box-shadow: 0 6px 24px rgba(0,0,0,.18); cursor: grab; touch-action: none; background: #fff; }
+  canvas.drag { cursor: grabbing; }
+  aside { background: var(--snow); border-left: 2px solid var(--ink); padding: 16px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 18px; margin: 0; }
+  .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 260px; overflow: auto; }
+  .layers button { padding: 8px 4px; font-size: 13px; border: 2px solid var(--ink); border-radius: 10px; background: var(--snow); font-weight: 700; cursor: pointer; }
+  .layers button.on { background: var(--red); color: var(--snow); }
+  label { display: grid; gap: 4px; font-weight: 600; }
+  label span { display: flex; justify-content: space-between; }
+  input[type=range] { width: 100%; }
+  .row { display: flex; gap: 6px; }
+  .row button, .act button { flex: 1; padding: 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--cream); font-weight: 700; cursor: pointer; }
+  .act { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .act .main { background: var(--red); color: var(--snow); }
+  .msg { min-height: 1.4em; font-weight: 600; }
+  .hint { font-size: 13px; opacity: .75; margin: 0; }
+  .qty { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .qty button { width: 46px; height: 42px; border: 2px solid var(--ink); border-radius: 10px; background: var(--cream); font-size: 22px; font-weight: 800; cursor: pointer; }
+  .qty span { flex: 1; text-align: center; }
+  aside > * { flex-shrink: 0; }
+  .mode a { display: block; text-align: center; padding: 8px 4px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .mode a.on { background: var(--ink); color: var(--snow); }
+  .chk { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="cv" width="2880" height="1620"></canvas></div>
+<aside>
+  <h1 id="ttl">Chỉnh poster màn chờ</h1>
+  <div class="layers mode" id="screen"><a data-s="poster">Màn chờ</a><a data-s="record">Màn ghi âm</a></div>
+  <div class="layers mode" id="mode"><a data-m="land">Ngang (máy tính)</a><a data-m="portrait">Dọc (điện thoại)</a></div>
+  <p class="hint">Bấm vào một lớp trên ảnh rồi kéo để di chuyển. Phím mũi tên dịch 1px (giữ Shift: 10px).</p>
+  <div class="layers" id="layers"></div>
+  <div class="qty"><button id="minus" type="button">−</button><span>Số lượng: <b id="qty"></b></span><button id="plus" type="button">+</button></div>
+  <label><span>Kích thước <b id="vs"></b></span><input id="s" type="range" min="0.2" max="2" step="0.01" /></label>
+  <label><span>Xoay <b id="vr"></b></span><input id="r" type="range" min="-60" max="60" step="0.5" /></label>
+  <div class="row"><button id="front" type="button">Đưa lên trên</button><button id="back" type="button">Đưa xuống dưới</button></div>
+  <label class="chk"><input id="show" type="checkbox" checked /> Hiện lớp này</label>
+  <label class="chk"><input id="showLanes" type="checkbox" checked /> Hiện đường đi của nhân vật</label>
+  <div class="act">
+    <button id="save" class="main" type="button">Lưu vào web</button>
+    <button id="reset" type="button">Về vị trí ban đầu</button>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </div>
+</aside>
+<script type="module">
+const QS = new URLSearchParams(location.search);
+const PORTRAIT = QS.get("mode") === "portrait", RECORD = QS.get("screen") === "record";
+const CW = PORTRAIT ? 1620 : 2880, CH = PORTRAIT ? 3240 : 1620;
+const DIR = (RECORD ? "/mood/edit/record/" : "/mood/edit/") + (PORTRAIT ? "portrait/" : "");
+// tên file bố cục: layout[-record][-portrait].json
+const LAYOUT_NAME = `layout${RECORD ? "-record" : ""}${PORTRAIT ? "-portrait" : ""}.json`;
+const href = (sc, m) => `?${sc === "record" ? "screen=record&" : ""}${m === "portrait" ? "mode=portrait" : ""}`;
+document.querySelectorAll("#screen a").forEach((a) => { a.href = href(a.dataset.s, PORTRAIT ? "portrait" : "land"); a.classList.toggle("on", (a.dataset.s === "record") === RECORD); });
+document.querySelectorAll("#mode a").forEach((a) => { a.href = href(RECORD ? "record" : "poster", a.dataset.m); });
+document.querySelectorAll("#mode a").forEach((a) => a.classList.toggle("on", (a.dataset.m === "portrait") === PORTRAIT));
+document.getElementById("cv").width = CW; document.getElementById("cv").height = CH;
+const cv = document.getElementById("cv"), g = cv.getContext("2d");
+const ACC = [
+  ["bells", "Chuông"], ["bags", "Túi quà"], ["tree", "Cây thông"], ["stage", "Sân khấu"], ["gnome-arch", "Cổng Gnome"],
+  ["cajun-table", "Bàn Cajun"], ["house", "Nhà"], ["window-open", "Cửa sổ mở"], ["window-gnome", "Cửa Gnome"],
+  ["xmas-title", "Chữ Xmas"], ["join-now", "Nút Join now"], ["pill-button", "Nút vàng"],
+  ["sparkle-1", "Lấp lánh 1"], ["sparkle-2", "Lấp lánh 2"], ["sparkle-3", "Lấp lánh 3"],
+  ["logo-b", "Logo b."], ["santa-sign", "Ông già Noel cầm bảng"], ["gnome-blue", "Gnome xanh dương (kèn)"], ["gnome-pink", "Gnome hồng"], ["gnome-red", "Gnome đỏ"], ["gnome-yellow", "Gnome vàng (cốc)"], ["gnome-green", "Gnome xanh lá"], ["snowman", "Người tuyết"], ["snow-house-blue", "Nhà tuyết xanh dương"], ["snow-house-green", "Nhà tuyết xanh lá"], ["snow-house-red", "Nhà tuyết đỏ"],
+];
+const NAMES = { line: "Thẻ câu nói", arch: "Khối nút ghi âm", "house-group": "Cụm nhà", shelf: "Kệ hàng", stall: "Gian hàng Gnome", title: "Chữ", hat: "Mũ len", bow: "Nơ đỏ", teaser: "Chữ luân phiên", start: "Nút bắt đầu", counter: "Dòng đếm", kicker: "Dòng Journey · Lều 1", scan: "Chữ quét QR", ...Object.fromEntries(ACC.map(([k, n]) => [k, n])) };
+// khung chữ HTML (không vẽ vào poster): kích thước theo px trên poster 2880×1620 khi cỡ = 100%
+const BOXES = { teaser: { w: 260, h: 230 }, start: { w: 570, h: 110 }, counter: { w: 690, h: 68 }, kicker: { w: 720, h: 64 }, scan: { w: 330, h: 44 } };
+// màn ghi âm: thẻ câu & khối nút ghi âm (đo trên trang game: ngang 520px × 2 đơn vị/px; dọc 330px × 4,15 đơn vị/px)
+Object.assign(BOXES, PORTRAIT ? { line: { w: 1371, h: 906 }, arch: { w: 1371, h: 1637 } } : { line: { w: 1040, h: 372 }, arch: { w: 1040, h: 692 } });
+const boxType = (l) => (l.box === true ? "teaser" : l.box);
+const DEFAULT = [
+  { id: "shelf", src: "/mood/edit/acc/shelf.png", x: 383, y: 1340, s: 1, r: 0, on: true },
+  { id: "stall", src: "/mood/edit/acc/stall.png", x: 760, y: 1385, s: 1, r: 0, on: true },
+  { id: "house-group", src: "/mood/edit/acc/house-group.png", x: 2215, y: 1064, s: 0.8, r: 0, on: true },
+  { id: "title", src: "/mood/edit/title.png", x: 841, y: 468, s: 0.75, r: 0, on: true },
+  { id: "hat", src: "/mood/edit/hat.png", x: 447, y: 312, s: 0.63, r: -26.5, on: true },
+  { id: "bow", src: "/mood/edit/bow.png", x: 1195, y: 512, s: 0.42, r: -10, on: true },
+  ...ACC.map(([k]) => ({ id: k, src: `/mood/edit/acc/${k}.png`, x: 1440, y: 810, s: 1, r: 0, on: false })),
+  { id: "lanes", lanes: [1290, 1360, 1430, 1500, 1575] },
+  { id: "teaser", box: true, x: 1851, y: 912, s: 0.8, r: 0, on: true },
+  { id: "start", box: "start", x: 600, y: 730, s: 1, r: 0, on: true },
+  { id: "counter", box: "counter", x: 390, y: 1546, s: 1, r: 0, on: true },
+  { id: "kicker", box: "kicker", x: 600, y: 190, s: 1, r: 0, on: true },
+  { id: "scan", box: "scan", x: 363, y: 1250, s: 1, r: 0, on: false },
+];
+const KEY = RECORD ? `leu1-${LAYOUT_NAME}` : PORTRAIT ? "leu1-poster-layout-portrait" : "leu1-poster-layout-v2";
+const srcImgs = {}, base0 = (id) => id.split("#")[0];
+let base, exporting = false, drag = null, sel = QS.get("screen") === "record" ? "line" : "title";
+let layers = load();
+
+function load() {
+  let saved = [];
+  try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) saved = v; } catch {}
+  saved = saved.filter((l) => l.id === "lanes" || NAMES[l.id.split("#")[0]]); // bỏ lớp đã xoá khỏi danh sách
+  if (!saved.length) return structuredClone(DEFAULT);
+  const have = new Set(saved.map((l) => l.id));
+  return [...saved, ...DEFAULT.filter((d) => !have.has(d.id)).map((d) => structuredClone(d))];
+}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(layers.map(({ img, ...l }) => l))); } catch {} };
+const img = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const cur = () => layers.find((l) => l.id === sel);
+const dims = (l) => l.box ? { w: BOXES[boxType(l)].w * l.s, h: BOXES[boxType(l)].h * l.s } : { w: l.img.width * l.s, h: l.img.height * l.s };
+
+function wrapText(text, x, y, maxW, lh) {
+  const words = text.split(" "); let line = "", lines = [];
+  for (const w of words) { const t = line ? line + " " + w : w; if (g.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  lines.push(line);
+  const top = y - (lines.length - 1) * lh / 2;
+  lines.forEach((t, i) => g.fillText(t, x, top + i * lh));
+}
+
+function draw() {
+  g.drawImage(base, 0, 0);
+  for (const l of layers) {
+    if (!l.on) continue;
+    if (l.box) {
+      if (exporting) continue;
+      const { w, h } = dims(l);
+      g.save(); g.translate(l.x, l.y); g.rotate(l.r * Math.PI / 180);
+      g.textAlign = "center"; g.textBaseline = "middle";
+      if (boxType(l) === "teaser") {
+        g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(-w / 2, -h / 2, w, h);
+        g.font = `800 ${Math.round(46 * l.s)}px "Be Vietnam Pro", sans-serif`; g.fillStyle = "#7A4A2C";
+        wrapText("Hôm nay đã có người ra Ông già Noel…", 0, 0, w * 0.92, Math.round(54 * l.s));
+      } else if (boxType(l) === "line" || boxType(l) === "arch") {
+        const isLine = boxType(l) === "line";
+        g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, isLine ? 40 * l.s : [w / 2, w / 2, 40 * l.s, 40 * l.s]);
+        g.fillStyle = isLine ? "#FFFDF8" : "#D9BC92"; g.fill(); g.lineWidth = 6 * l.s; g.strokeStyle = "#4A2C1C"; g.stroke();
+        g.fillStyle = "#4A2C1C"; g.font = `800 ${Math.round(56 * l.s)}px "Be Vietnam Pro", sans-serif`;
+        g.fillText(isLine ? "Câu của bạn" : "Nút ghi âm", 0, isLine ? 0 : h * 0.1);
+        if (!isLine) { g.beginPath(); g.arc(0, -h * 0.18, w * 0.15, 0, 7); g.fillStyle = "#7A4A2C"; g.fill(); }
+        if (!isLine) { const R = w / 2, cy = -h / 2 + R; g.save(); g.lineWidth = 34 * l.s; g.strokeStyle = "#2F6B4F"; g.lineCap = "round";
+          g.beginPath(); g.moveTo(-R, h / 2 - 40 * l.s); g.lineTo(-R, cy); g.arc(0, cy, R, Math.PI, 0); g.lineTo(R, h / 2 - 40 * l.s); g.stroke();
+          for (let a = Math.PI - 0.12; a > 0.1; a -= 0.21) { g.beginPath(); g.arc(Math.cos(a) * R, cy - Math.sin(a) * R, 9 * l.s, 0, 7); g.fillStyle = "#B83A3A"; g.fill(); }
+          for (let sx = -w / 2 + 30 * l.s; sx < w / 2 - 20 * l.s; sx += 62 * l.s) { const rr = (14 + (Math.abs(Math.sin(sx)) * 16)) * l.s; g.beginPath(); g.ellipse(sx, h / 2, rr, rr * 0.7, 0, 0, 7); g.fillStyle = "#B9AFA4"; g.fill(); g.lineWidth = 4 * l.s; g.strokeStyle = "#4A2C1C"; g.stroke(); }
+          g.restore(); }
+      } else if (boxType(l) === "scan") {
+        g.font = `800 ${Math.round(22.5 * l.s)}px "Be Vietnam Pro", sans-serif`; g.fillStyle = "#4A2C1C";
+        g.fillText("Quét để chơi trên điện thoại", 0, 2 * l.s);
+      } else if (boxType(l) === "kicker") {
+        g.font = `italic 800 ${Math.round(52 * l.s)}px "Be Vietnam Pro", sans-serif`; g.fillStyle = "#B83A3A";
+        g.fillText("Journey to B.Village · Lều 1", 0, 2 * l.s);
+      } else {
+        const start = boxType(l) === "start";
+        g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2);
+        g.fillStyle = start ? "#B83A3A" : "#FFFDF8"; g.fill();
+        g.lineWidth = (start ? 6 : 5) * l.s; g.strokeStyle = "#4A2C1C"; g.stroke();
+        g.font = `${start ? 800 : 600} ${Math.round((start ? 50 : 30) * l.s)}px "Be Vietnam Pro", sans-serif`;
+        g.fillStyle = start ? "#FFFDF8" : "#4A2C1C";
+        g.fillText(start ? "Chạm để bắt đầu" : "Đã có 0 giọng được giải mã tối nay", 0, 2 * l.s);
+      }
+      if (l.id === sel) { g.strokeStyle = "#B83A3A"; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(-w / 2, -h / 2, w, h); }
+      g.restore(); continue;
+    }
+    if (!l.img) continue;
+    const { w, h } = dims(l);
+    g.save(); g.translate(l.x, l.y); g.rotate(l.r * Math.PI / 180); g.drawImage(l.img, -w / 2, -h / 2, w, h);
+    if (l.id === sel && !exporting) { g.strokeStyle = "#B83A3A"; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(-w / 2, -h / 2, w, h); }
+    g.restore();
+  }
+  if (exporting) return;
+  const c = cur();
+  if (c && c.img) {
+    const { w, h } = dims(c), foot = c.y + h / 2;
+    g.save(); g.setLineDash([6, 6]); g.strokeStyle = "#B83A3A"; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(c.x - w / 2 - 20, foot); g.lineTo(c.x + w / 2 + 20, foot); g.stroke();
+    const ln = laneEntry().lanes, k = ln.reduce((b, y, i) => (Math.abs(y - foot) < Math.abs(ln[b] - foot) ? i : b), 0);
+    const fixed = ["house-group", "santa-sign", "title", "hat", "bow"].includes(c.id.split("#")[0]);
+    g.font = "700 30px sans-serif"; g.fillStyle = "#B83A3A";
+    g.fillText(fixed ? "chân · luôn nằm trên cùng" : `chân · gắn Đường ${k + 1}`, c.x + w / 2 + 26, foot + 10); g.restore();
+  }
+  if (showLanes.checked && !RECORD) drawLanes();
+}
+const laneEntry = () => layers.find((l) => l.id === "lanes");
+const laneH = (y, lanes) => { const a = Math.min(...lanes), b = Math.max(...lanes), t = b > a ? (y - a) / (b - a) : 1; return (8 + t * 5) / 100 * 1620 * (PORTRAIT ? 1.45 : 1); };
+function drawLanes() {
+  const lanes = laneEntry().lanes;
+  g.save();
+  lanes.forEach((y, i) => {
+    g.setLineDash([22, 12]); g.lineWidth = 4; g.strokeStyle = "rgba(40, 90, 200, .85)";
+    g.beginPath(); g.moveTo(0, y); g.lineTo(CW, y); g.stroke();
+    const h = laneH(y, lanes), w = h * 0.72;
+    g.setLineDash([]); g.fillStyle = "rgba(40, 90, 200, .22)"; g.strokeStyle = "rgba(40, 90, 200, .9)"; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(40, y - h, w, h, 18); g.fill(); g.stroke();
+    g.font = "800 34px sans-serif"; g.fillStyle = "rgb(30, 70, 170)"; g.fillText(`Đường ${i + 1}`, 60 + w, y - 12);
+  });
+  g.restore();
+}
+
+function hit(x, y) {
+  for (let i = layers.length - 1; i >= 0; i--) {
+    const l = layers[i];
+    if (!l.on || (!l.box && !l.img)) continue;
+    const { w, h } = dims(l);
+    const a = -l.r * Math.PI / 180, dx = x - l.x, dy = y - l.y;
+    const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+    if (Math.abs(lx) <= w / 2 && Math.abs(ly) <= h / 2) return l.id;
+  }
+  return null;
+}
+
+function renderList() {
+  const counts = {};
+  for (const l of layers) counts[base0(l.id)] = (counts[base0(l.id)] || 0) + 1;
+  const seen = {};
+  document.getElementById("layers").innerHTML = layers.filter((l) => l.id !== "lanes").map((l) => {
+    const b = base0(l.id); seen[b] = (seen[b] || 0) + 1;
+    const label = seen[b] > 1 ? `${NAMES[b]} #${seen[b]}` : NAMES[b];
+    return `<button type="button" data-id="${l.id}">${label}</button>`;
+  }).join("");
+  document.querySelectorAll("#layers button").forEach((b) => b.addEventListener("click", () => { sel = b.dataset.id; syncUI(); draw(); }));
+}
+
+function syncUI() {
+  const l = cur();
+  document.querySelectorAll("#layers button").forEach((b) => b.classList.toggle("on", b.dataset.id === sel));
+  s.value = l.s; r.value = l.r; show.checked = l.on;
+  vs.textContent = Math.round(l.s * 100) + "%"; vr.textContent = l.r + "°";
+  r.disabled = !!l.box;
+  const b = base0(l.id), n = layers.filter((x) => base0(x.id) === b).length;
+  qty.textContent = n;
+  plus.disabled = !!l.box;
+  minus.disabled = !l.id.includes("#");
+}
+
+const pt = (e) => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * cv.width / b.width, (e.clientY - b.top) * cv.height / b.height]; };
+cv.addEventListener("pointerdown", (e) => {
+  const [x, y] = pt(e);
+  const id = hit(x, y);
+  if (!id) return;
+  sel = id; const l = cur(); drag = { dx: x - l.x, dy: y - l.y };
+  cv.setPointerCapture(e.pointerId); cv.classList.add("drag"); syncUI(); draw();
+});
+cv.addEventListener("pointermove", (e) => {
+  if (!drag) return; const [x, y] = pt(e), l = cur();
+  l.x = Math.round(x - drag.dx); l.y = Math.round(y - drag.dy); draw();
+});
+const end = () => { if (drag) { drag = null; cv.classList.remove("drag"); persist(); } };
+cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+
+s.addEventListener("input", () => { cur().s = +s.value; syncUI(); draw(); persist(); });
+r.addEventListener("input", () => { cur().r = +r.value; syncUI(); draw(); persist(); });
+show.addEventListener("change", () => { cur().on = show.checked; draw(); persist(); });
+showLanes.addEventListener("change", draw);
+front.addEventListener("click", () => { const i = layers.indexOf(cur()); layers.push(...layers.splice(i, 1)); renderList(); syncUI(); draw(); persist(); });
+back.addEventListener("click", () => { const i = layers.indexOf(cur()); layers.unshift(...layers.splice(i, 1)); renderList(); syncUI(); draw(); persist(); });
+plus.addEventListener("click", () => {
+  const src = cur(); if (src.box) return;
+  const b = base0(src.id); let k = 2; while (layers.some((l) => l.id === `${b}#${k}`)) k++;
+  const copy = { ...src, id: `${b}#${k}`, x: src.x + 60, y: src.y + 60, on: true };
+  copy.img = src.img; layers.splice(layers.indexOf(src) + 1, 0, copy);
+  sel = copy.id; renderList(); syncUI(); draw(); persist();
+});
+minus.addEventListener("click", () => {
+  const l = cur(); if (!l.id.includes("#")) return;
+  layers = layers.filter((x) => x !== l); sel = base0(l.id); renderList(); syncUI(); draw(); persist();
+});
+addEventListener("keydown", (e) => {
+  const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!k || e.target.tagName === "INPUT") return;
+  e.preventDefault(); const m = e.shiftKey ? 10 : 1, l = cur(); l.x += k[0] * m; l.y += k[1] * m; draw(); persist();
+});
+reset.addEventListener("click", () => {
+  layers = structuredClone(DEFAULT); attachImgs(); sel = "title"; renderList(); syncUI(); draw(); persist();
+  msg.textContent = "Đã về vị trí ban đầu.";
+});
+save.addEventListener("click", async () => {
+  msg.textContent = "Đang lưu...";
+  exporting = true; draw();
+  const out = document.createElement("canvas"); out.width = PORTRAIT ? 810 : 2400; out.height = PORTRAIT ? 1620 : 1350;
+  out.getContext("2d").drawImage(cv, 0, 0, out.width, out.height);
+  exporting = false; draw();
+  const jpg = out.toDataURL("image/jpeg", 0.8);
+  try {
+    const res = await fetch("/__save-poster", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jpg, portrait: PORTRAIT, name: LAYOUT_NAME, layout: layers.map(({ img, ...l }) => l) }) });
+    if (!res.ok) throw new Error(await res.text());
+    msg.textContent = "Đã lưu. Tải lại trang web game để xem.";
+  } catch (err) { msg.textContent = "Lưu lỗi: " + err.message; }
+});
+
+function attachImgs() { for (const l of layers) if (l.src) l.img = srcImgs[l.src]; }
+// bản dọc: lấy bố cục mặc định từ file đã lưu (dựng sẵn cho điện thoại)
+if (RECORD) {
+  // màn ghi âm: chỉ có 2 thành phần chính + thư viện phụ kiện (ẩn sẵn)
+  DEFAULT.splice(0, DEFAULT.length, ...DEFAULT.filter((d) => ACC.some(([k]) => k === d.id)));
+  document.getElementById("ttl").textContent = "Chỉnh màn ghi âm";
+  document.getElementById("showLanes").closest("label").style.display = "none";
+  if (!load().some((l) => l.id === "line")) layers = structuredClone(DEFAULT);
+}
+if (PORTRAIT || RECORD) {
+  const saved = await fetch(`/mood/edit/${LAYOUT_NAME}`).then((r) => r.json()).catch(() => null);
+  if (saved) {
+    const have = new Set(saved.map((l) => l.id));
+    DEFAULT.splice(0, DEFAULT.length, ...saved, ...DEFAULT.filter((d) => !have.has(d.id)).map((d) => ({ ...d, on: d.box ? d.on : false })));
+    let ls = null; try { ls = JSON.parse(localStorage.getItem(KEY)); } catch {}
+    if (!Array.isArray(ls)) layers = structuredClone(DEFAULT); else layers = load();
+  }
+}
+for (const d of DEFAULT) if (d.src && !srcImgs[d.src]) srcImgs[d.src] = await img(d.src);
+base = await img(`${DIR}base.png`);
+attachImgs();
+renderList(); syncUI(); draw();
+</script>
+</body>
+</html>

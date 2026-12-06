@@ -1,0 +1,142 @@
+{
+  "lang": "en",
+  "meta": {
+    "title": "Tent 1 · What's your Christmas voice?"
+  },
+  "common": {
+    "journey": "Journey to B.Village",
+    "tent": "Tent 1",
+    "langSwitch": "Change language"
+  },
+  "show": {
+    "skip": "Tap to skip",
+    "s1": "Ho ho ho! Let me listen again… A {tone} voice – a true Christmas pro!",
+    "s2": "Sing “{song}” with that voice and the whole village will be on its feet!",
+    "s3": "You sound a bit like {celeb}… just for fun, don't go telling everyone!",
+    "s4": "And your character is…",
+    "rare": "Only {pct}% of visitors sound like you!"
+  },
+  "attract": {
+    "scan": "Scan to play on your phone",
+    "cheer": ["Go on, give it a tap!", "Ho ho ho! Press the red button!", "Who's your voice? Find out!", "Just 5 seconds, try it!"],
+    "merry": "Merry Christmas!",
+    "title": "What's your Christmas voice?",
+    "tap": "Tap to start",
+    "counter": "{n} voices decoded tonight",
+    "teasers": [
+      "Someone got {name} tonight…",
+      "Are you the {a} or the {b}?",
+      "Giọng bạn là nhân vật nào? Chạm để chơi!",
+      "Some characters are met by only 1% of visitors!",
+      "Tap a villager to hear them talk!"
+    ]
+  },
+  "intro": {
+    "title": "How to play",
+    "steps": [
+      { "t": "Say a Christmas line", "d": "Read a short Christmas line out loud, naturally" },
+      { "t": "Meet your character", "d": "Your voice is matched to a Christmas village resident" },
+      { "t": "See how rare you are", "d": "What % of visitors share your voice" }
+    ],
+    "note": "40 characters. Some are met by only 1% of visitors.",
+    "ready": "I'm ready!"
+  },
+  "record": {
+    "yourLine": "Read this line out loud",
+    "newLine": "Another line",
+    "idle": "Tap to start speaking",
+    "idleHint": "Speak naturally for about 5 seconds, close to the mic",
+    "listening": "Listening… {s}s",
+    "listeningHint": "Read the line above out loud",
+    "recButton": "Tap to record",
+    "privacy": "Your voice is only heard on this device and is never saved.",
+    "lines": [
+      "Merry Christmas and a happy new year to everyone!",
+      "Dear Santa, I've been really good this year!",
+      "Let's enjoy Christmas together at the night market!",
+      "Wishing you a warm Christmas full of gifts!",
+      "Snow is falling, Christmas is here!",
+      "The tree is all lit up, Christmas is finally here!",
+      "A cup of hot cocoa for this Christmas night!",
+      "Hey reindeer, please bring the gifts to my house!",
+      "Ho ho ho, merry Christmas to everyone!",
+      "It's cold tonight, but my heart feels so warm!"
+    ]
+  },
+  "errors": {
+    "unclear": "We couldn't hear you clearly.",
+    "unclearHint": "Try again a little louder and closer to the mic!",
+    "noMic": "We need the microphone to hear you.",
+    "noMicHint": "Tap \"Allow\" when the browser asks",
+    "noMicSteps": [
+      "Tap the lock or microphone icon in the address bar",
+      "Allow the microphone, then tap Try again"
+    ],
+    "unsupported": "This device can't play yet. Visit Tent 1 to play on our device!",
+    "retry": "Try again"
+  },
+  "countdown": {
+    "sorting": "Sorting your voice into the village…"
+  },
+  "result": {
+    "yourVoice": "Your voice is",
+    "tone": "{note} {mode}",
+    "major": "major",
+    "minor": "minor",
+    "share": "of visitors share this voice",
+    "rarityLabel": "Rarity",
+    "tiers": ["North Star · ultra rare", "Silver Bell · rare", "First Snow · common"],
+    "ultraStamp": "Ultra rare",
+    "song": "Your voice matches:",
+    "songOpen": "Open on YouTube"
+  },
+  "vibe": {
+    "label": "This voice has the same vibe as",
+    "note": "Matched for fun by voice style, not a measurement of the celebrity's voice"
+  },
+  "keep": {
+    "scan": "Scan to keep your result",
+    "scanHint": "Open your phone camera and scan this code",
+    "close": "Close"
+  },
+  "end": {
+    "save": "Save result image",
+    "scanBig": "Scan the QR to take it home",
+    "again": "Play again, you might meet someone new!",
+    "gift": "Get your Tent 1 gift",
+    "giftLabel": "Show this code to our staff",
+    "share": "Share",
+    "cta": [
+      "Screenshot it, post a story with {hashtag} and tag {brand} to show off your character!",
+      "Challenge your friends: who has the rarest voice?",
+      "Head to Tent 2: Character Hunt to keep playing!"
+    ],
+    "idle": "Back to start in {s}s · tap to stay"
+  },
+  "memento": {
+    "title": "Tent 1 keepsake",
+    "playedAt": "Played at {time}",
+    "download": "Download image",
+    "share": "Share",
+    "invalid": "We couldn't find this result. Visit Tent 1 to play!",
+    "playAgain": "Play now"
+  },
+  "footer": "Xmas Pop Up Market · 22/12/26 – 03/01/27 · 10:00 – 22:00 · 01 2/9 St., Hoa Cuong, Da Nang",
+  "image": {
+    "footer": "Xmas Pop Up Market · 22/12/26 – 03/01/27"
+  },
+  "admin": {
+    "title": "Tent 1 admin",
+    "tonight": "Plays today",
+    "total": "Total plays",
+    "ratio": "Major / minor ratio",
+    "threshold": "Major threshold: {v} semitones",
+    "sound": "Countdown bell sound",
+    "kiosk": "Booth device mode (kiosk)",
+    "backend": "Storage",
+    "close": "Close",
+    "rarityMode": "Rarity source",
+    "rarityEstimate": "estimates",
+    "rarityReal": "real counts"
+  }
+}

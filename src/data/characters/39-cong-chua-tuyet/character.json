@@ -1,0 +1,30 @@
+{
+  "id": "cong-chua-tuyet",
+  "order": 39,
+  "note": "mi-cao",
+  "mode": "major",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Công chúa Tuyết",
+    "en": "Snow Princess"
+  },
+  "desc": {
+    "vi": "Cười một cái là cả lâu đài băng sáng bừng.",
+    "en": "One smile lights up the whole ice castle."
+  },
+  "song": {
+    "title": "Love Story",
+    "artist": "Taylor Swift"
+  },
+  "vibe": {
+    "celeb": "Phương Mỹ Chi",
+    "why": {
+      "vi": "Cao, trong, ngọt ngào từ nhỏ tới lớn",
+      "en": "High, clear and sweet"
+    }
+  },
+  "quip": {
+    "vi": "Lâu đài băng chào đón bạn!",
+    "en": "Welcome to my ice castle!"
+  }
+}

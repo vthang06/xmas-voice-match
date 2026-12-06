@@ -1,0 +1,30 @@
+{
+  "id": "cay-thong-co-thu",
+  "order": 2,
+  "note": "fa-tram",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Cây thông cổ thụ",
+    "en": "The Old Pine Tree"
+  },
+  "desc": {
+    "vi": "Ít nói, nhưng ai cũng muốn đứng gần. Trầm như rễ cây cắm sâu dưới tuyết.",
+    "en": "Quiet, yet everyone wants to stand close. Deep as roots under the snow."
+  },
+  "song": {
+    "title": "O Christmas Tree",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "James Earl Jones",
+    "why": {
+      "vi": "Giọng trầm huyền thoại, vững như cây đại thụ",
+      "en": "A legendary deep voice, steady as an old tree"
+    }
+  },
+  "quip": {
+    "vi": "Đứng gần ta cho ấm nào.",
+    "en": "Stand close, I'll keep you warm."
+  }
+}

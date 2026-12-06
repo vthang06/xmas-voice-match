@@ -1,0 +1,30 @@
+{
+  "id": "chuong-nha-tho",
+  "order": 18,
+  "note": "re-thang",
+  "mode": "minor",
+  "rarityPct": 1,
+  "name": {
+    "vi": "Chuông nhà thờ",
+    "en": "Church Bell"
+  },
+  "desc": {
+    "vi": "Vang và sâu, ngân lên là biết Giáng Sinh đã tới.",
+    "en": "Deep and ringing, when it sounds, Christmas is here."
+  },
+  "song": {
+    "title": "Đêm Thánh Vô Cùng",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Andrea Bocelli",
+    "why": {
+      "vi": "Vang, sâu, có sức lay động lòng người",
+      "en": "Resonant and deep, truly moving"
+    }
+  },
+  "quip": {
+    "vi": "Boong… boong… Giáng Sinh tới rồi!",
+    "en": "Dong… dong… Christmas is here!"
+  }
+}

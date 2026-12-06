@@ -1,0 +1,30 @@
+{
+  "id": "hop-nhac",
+  "order": 38,
+  "note": "re-cao",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Hộp nhạc",
+    "en": "Music Box"
+  },
+  "desc": {
+    "vi": "Trong veo như tiếng hộp nhạc mở nắp. Ít ai có.",
+    "en": "Crystal clear like a music box opening. Rare."
+  },
+  "song": {
+    "title": "Carol of the Bells",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Thùy Chi",
+    "why": {
+      "vi": "Trong veo, nhẹ tênh, hiếm có",
+      "en": "Crystal clear, light, rare"
+    }
+  },
+  "quip": {
+    "vi": "Mở nắp ra là có nhạc!",
+    "en": "Lift the lid, hear the tune!"
+  }
+}

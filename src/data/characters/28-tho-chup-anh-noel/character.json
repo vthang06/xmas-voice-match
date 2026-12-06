@@ -1,0 +1,30 @@
+{
+  "id": "tho-chup-anh-noel",
+  "order": 28,
+  "note": "sol-thang",
+  "mode": "minor",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Thợ chụp ảnh Noel",
+    "en": "Santa Photo Booth Photographer"
+  },
+  "desc": {
+    "vi": "\"Cười nhẹ thôi… giữ nguyên!\" Ai nghe cũng tự nhiên hẳn.",
+    "en": "\"Smile a little… hold it!\" Everyone relaxes."
+  },
+  "song": {
+    "title": "Photograph",
+    "artist": "Ed Sheeran"
+  },
+  "vibe": {
+    "celeb": "Emma Stone",
+    "why": {
+      "vi": "Tự nhiên, duyên dáng, làm người khác thoải mái",
+      "en": "Natural and charming, puts people at ease"
+    }
+  },
+  "quip": {
+    "vi": "Cười nhẹ thôi… giữ nguyên!",
+    "en": "Little smile… hold it!"
+  }
+}

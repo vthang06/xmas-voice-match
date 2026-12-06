@@ -1,0 +1,29 @@
+[
+  {
+    "id": "line",
+    "box": "line",
+    "x": 810,
+    "y": 800,
+    "s": 1,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "arch",
+    "box": "arch",
+    "x": 810,
+    "y": 2150,
+    "s": 1,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "logo-b",
+    "src": "/mood/edit/acc/logo-b.png",
+    "x": 240,
+    "y": 235,
+    "s": 0.9,
+    "r": 0,
+    "on": true
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "id": "tham-tu-tim-qua-that-lac",
+  "order": 20,
+  "note": "mi",
+  "mode": "minor",
+  "rarityPct": 1,
+  "name": {
+    "vi": "Thám tử tìm quà thất lạc",
+    "en": "Lost Gift Detective"
+  },
+  "desc": {
+    "vi": "Hỏi nhẹ một câu là biết món quà đang nằm ở đâu.",
+    "en": "One gentle question and the missing gift is found."
+  },
+  "song": {
+    "title": "Smooth Criminal",
+    "artist": "Michael Jackson"
+  },
+  "vibe": {
+    "celeb": "Robert Downey Jr.",
+    "why": {
+      "vi": "Nhanh, sắc, hơi tinh quái",
+      "en": "Quick, sharp, a little mischievous"
+    }
+  },
+  "quip": {
+    "vi": "Món quà thất lạc ở… sau lưng bạn!",
+    "en": "The lost gift is… behind you!"
+  }
+}

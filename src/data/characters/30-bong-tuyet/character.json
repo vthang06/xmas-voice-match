@@ -1,0 +1,30 @@
+{
+  "id": "bong-tuyet",
+  "order": 30,
+  "note": "la",
+  "mode": "minor",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Bông tuyết",
+    "en": "Snowflake"
+  },
+  "desc": {
+    "vi": "Nhẹ, mềm, rơi chậm rãi, nói gì cũng êm.",
+    "en": "Light and soft, falling slowly, everything sounds gentle."
+  },
+  "song": {
+    "title": "Last Christmas",
+    "artist": "Wham!"
+  },
+  "vibe": {
+    "celeb": "Văn Mai Hương",
+    "why": {
+      "vi": "Nhẹ, ngọt, êm như tuyết rơi",
+      "en": "Light and sweet, soft as snow"
+    }
+  },
+  "quip": {
+    "vi": "Mình rơi chậm thôi, đừng vội.",
+    "en": "I fall slowly, no rush."
+  }
+}

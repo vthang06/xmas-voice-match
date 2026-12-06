@@ -1,0 +1,30 @@
+{
+  "id": "co-giao-truong-tuan-loc",
+  "order": 24,
+  "note": "fa-thang",
+  "mode": "minor",
+  "rarityPct": 2,
+  "name": {
+    "vi": "Cô giáo trường Tuần lộc",
+    "en": "Reindeer School Teacher"
+  },
+  "desc": {
+    "vi": "Dạy tuần lộc bay mà không cần la một tiếng nào.",
+    "en": "Teaches reindeer to fly without ever raising your voice."
+  },
+  "song": {
+    "title": "Lean on Me",
+    "artist": "Bill Withers"
+  },
+  "vibe": {
+    "celeb": "Emma Watson",
+    "why": {
+      "vi": "Rõ ràng, nhẹ nhàng, dễ nghe dễ hiểu",
+      "en": "Clear, gentle, easy to follow"
+    }
+  },
+  "quip": {
+    "vi": "Tuần lộc ơi, bay thật nhẹ nhé.",
+    "en": "Gently now, little reindeer."
+  }
+}

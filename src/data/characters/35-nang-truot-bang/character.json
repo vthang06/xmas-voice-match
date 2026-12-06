@@ -1,0 +1,30 @@
+{
+  "id": "nang-truot-bang",
+  "order": 35,
+  "note": "do-cao",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Nàng trượt băng",
+    "en": "Ice Skater"
+  },
+  "desc": {
+    "vi": "Giọng có nhịp, nói thôi mà như đang lướt trên mặt hồ.",
+    "en": "A voice with rhythm, like gliding across a frozen lake."
+  },
+  "song": {
+    "title": "Dancing Queen",
+    "artist": "ABBA"
+  },
+  "vibe": {
+    "celeb": "Hoàng Thùy Linh",
+    "why": {
+      "vi": "Có nhịp, có lửa, nói thôi cũng thấy nhún nhảy",
+      "en": "Rhythmic and full of fire"
+    }
+  },
+  "quip": {
+    "vi": "Lướt một vòng với tôi không?",
+    "en": "Skate a lap with me?"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "lang": "vi",
+  "meta": {
+    "title": "Lều 1 · Giọng bạn là nhân vật nào?"
+  },
+  "common": {
+    "journey": "Journey to B.Village",
+    "tent": "Lều 1",
+    "langSwitch": "Đổi ngôn ngữ"
+  },
+  "show": {
+    "skip": "Chạm để xem ngay",
+    "s1": "Hô hô hô! Để ông nghe lại nào… Giọng {tone} – nghe là biết dân chơi Noel chính hiệu!",
+    "s2": "Giọng này mà hát “{song}” thì cả làng phải đứng dậy vỗ tay!",
+    "s3": "Nghe hao hao {celeb} đấy… ông ghép cho vui thôi, đừng đi kể lung tung nha!",
+    "s4": "Và nhân vật của bạn là…",
+    "rare": "Chỉ {pct}% khách có giọng như bạn!"
+  },
+  "attract": {
+    "scan": "Quét để chơi trên điện thoại",
+    "cheer": ["Bấm thử đi, vui lắm đó!", "Hô hô hô! Chạm nút đỏ nào!", "Giọng bạn là ai nhỉ? Thử ngay!", "Chỉ 5 giây thôi, chơi đi!"],
+    "merry": "Chúc mừng Giáng Sinh!",
+    "title": "Giọng bạn là nhân vật nào?",
+    "tap": "Chạm để bắt đầu",
+    "counter": "Đã có {n} giọng được giải mã tối nay",
+    "teasers": [
+      "Hôm nay đã có người ra {name}…",
+      "Bạn là {a} hay {b}?",
+      "What's your Christmas voice? Tap to play!",
+      "Có nhân vật chỉ 1% khách gặp được!",
+      "Chạm vào cư dân để nghe họ nói!"
+    ]
+  },
+  "intro": {
+    "title": "Chơi thế nào?",
+    "steps": [
+      { "t": "Nói vài câu Noel", "d": "Đọc to một câu Noel ngắn, thật tự nhiên" },
+      { "t": "Ra nhân vật của bạn", "d": "Giọng bạn được xếp vào một cư dân làng Noel" },
+      { "t": "Biết độ hiếm", "d": "Bao nhiêu % khách có giọng giống bạn" }
+    ],
+    "note": "Có 40 nhân vật, có nhân vật chỉ 1% khách gặp được.",
+    "ready": "Mình sẵn sàng rồi!"
+  },
+  "record": {
+    "yourLine": "Câu của bạn",
+    "newLine": "Đổi câu khác",
+    "idle": "Bấm để bắt đầu nói",
+    "idleHint": "Nói tự nhiên khoảng 5 giây, đứng gần micro",
+    "listening": "Đang nghe… {s}s",
+    "listeningHint": "Đọc to câu phía trên nhé",
+    "recButton": "Bấm để ghi âm",
+    "privacy": "Giọng bạn chỉ được nghe trên máy này và không được lưu lại.",
+    "lines": [
+      "Giáng Sinh an lành, chúc cả nhà thật nhiều niềm vui!",
+      "Ông già Noel ơi, năm nay con ngoan lắm đó!",
+      "Tuyết rơi rồi, mình cùng ra chợ đêm chơi nhé!",
+      "Leng keng leng keng, mùa Noel đã về!",
+      "Chúc bạn một mùa Giáng Sinh ấm áp và thật nhiều quà!",
+      "Cây thông đã sáng đèn, Noel tới thật rồi!",
+      "Một cốc cacao nóng cho đêm Giáng Sinh nào!",
+      "Tuần lộc ơi, chở quà tới nhà mình nhé!",
+      "Hô hô hô, chúc mọi người Giáng Sinh vui vẻ!",
+      "Đêm nay trời lạnh, nhưng lòng mình thật ấm!"
+    ]
+  },
+  "errors": {
+    "unclear": "Chưa nghe rõ giọng bạn rồi.",
+    "unclearHint": "Thử nói to và gần micro hơn nhé!",
+    "noMic": "Mình cần micro để nghe giọng bạn.",
+    "noMicHint": "Bấm \"Cho phép\" khi trình duyệt hỏi nhé",
+    "noMicSteps": [
+      "Bấm vào biểu tượng ổ khóa hoặc micro trên thanh địa chỉ",
+      "Chọn \"Cho phép\" micro rồi bấm Thử lại"
+    ],
+    "unsupported": "Máy này chưa chơi được, bạn ghé Lều 1 để chơi trên máy của chợ nhé!",
+    "retry": "Thử lại"
+  },
+  "countdown": {
+    "sorting": "Giọng bạn đang được xếp vào làng…"
+  },
+  "result": {
+    "yourVoice": "Giọng bạn là",
+    "tone": "Tone {note} {mode}",
+    "major": "trưởng",
+    "minor": "thứ",
+    "share": "khách có giọng này",
+    "rarityLabel": "Độ hiếm",
+    "tiers": ["Sao Bắc Đẩu · cực hiếm", "Chuông bạc · hiếm", "Tuyết đầu mùa · phổ biến"],
+    "ultraStamp": "Cực hiếm",
+    "song": "Bài hát hợp giọng bạn:",
+    "songOpen": "Mở trên YouTube"
+  },
+  "vibe": {
+    "label": "Tone này cùng vibe với",
+    "note": "Ghép theo chất giọng cho vui, không phải kết quả đo giọng người nổi tiếng"
+  },
+  "keep": {
+    "scan": "Quét để lưu kết quả làm kỷ niệm",
+    "scanHint": "Mở camera điện thoại và quét mã này",
+    "close": "Đóng"
+  },
+  "end": {
+    "save": "Lưu ảnh kết quả",
+    "scanBig": "Quét QR mang kết quả về",
+    "again": "Chơi lại, biết đâu gặp nhân vật khác!",
+    "gift": "Nhận quà Lều 1",
+    "giftLabel": "Đưa mã này cho nhân viên",
+    "share": "Chia sẻ",
+    "cta": [
+      "Chụp màn hình, đăng story kèm {hashtag} và tag {brand} để khoe nhân vật của bạn!",
+      "Rủ bạn bè chơi thử: ai trong nhóm có giọng hiếm nhất?",
+      "Ghé Lều 2: Truy tìm nhân vật để chơi tiếp nhé!"
+    ],
+    "idle": "Tự về màn chờ sau {s}s · chạm để ở lại"
+  },
+  "memento": {
+    "title": "Kỷ niệm Lều 1",
+    "playedAt": "Chơi lúc {time}",
+    "download": "Tải ảnh về máy",
+    "share": "Chia sẻ",
+    "invalid": "Không tìm thấy kết quả này. Ghé Lều 1 để chơi nhé!",
+    "playAgain": "Chơi thử ngay"
+  },
+  "footer": "Xmas Pop Up Market · 22/12/26 – 03/01/27 · 10h00 – 22h00 · 01 đường 2/9, Hòa Cường, Đà Nẵng",
+  "image": {
+    "footer": "Xmas Pop Up Market · 22/12/26 – 03/01/27"
+  },
+  "admin": {
+    "title": "Quản trị Lều 1",
+    "tonight": "Lượt chơi hôm nay",
+    "total": "Tổng lượt chơi",
+    "ratio": "Tỷ lệ trưởng / thứ",
+    "threshold": "Ngưỡng trưởng: {v} nửa cung",
+    "sound": "Tiếng chuông khi đếm ngược",
+    "kiosk": "Chế độ máy tại lều (kiosk)",
+    "backend": "Lưu trữ",
+    "close": "Đóng",
+    "rarityMode": "Độ hiếm đang dùng",
+    "rarityEstimate": "số ước tính",
+    "rarityReal": "số đếm thật"
+  }
+}

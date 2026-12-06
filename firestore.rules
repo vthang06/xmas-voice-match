@@ -1,0 +1,22 @@
+rules_version = '2';
+// Chỉ lưu kết quả lượt chơi (mã nhân vật, tone, thời gian) — không ghi âm, không thông tin cá nhân (brief mục 11).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /plays/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['c', 'm', 't', 'd'])
+        && request.resource.data.c is string && request.resource.data.c.size() < 40
+        && request.resource.data.m in ['major', 'minor']
+        && request.resource.data.t == request.time
+        && request.resource.data.d is string && request.resource.data.d.size() == 8;
+      allow read, update, delete: if false;
+    }
+    // bộ đếm tổng: ai cũng đọc được; chỉ được cộng dồn, không xoá/ghi đè tuỳ ý
+    match /stats/{doc} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['total', 'major', 'byChar'])
+        && request.resource.data.total is int
+        && (resource == null || request.resource.data.total >= resource.data.total);
+      allow delete: if false;
+    }
+  }
+}

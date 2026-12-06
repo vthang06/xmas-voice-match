@@ -1,0 +1,30 @@
+{
+  "id": "tuan-loc-dan-dau",
+  "order": 5,
+  "note": "la-tram",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Tuần lộc dẫn đầu",
+    "en": "Lead Reindeer"
+  },
+  "desc": {
+    "vi": "Giọng chắc nịch, hô một tiếng là cả đoàn xe lên đường.",
+    "en": "One firm call and the whole sleigh takes off."
+  },
+  "song": {
+    "title": "Rudolph the Red-Nosed Reindeer",
+    "artist": null
+  },
+  "vibe": {
+    "celeb": "Vin Diesel",
+    "why": {
+      "vi": "Giọng chắc nịch, đúng chất người dẫn đầu",
+      "en": "Solid and steady, a born leader"
+    }
+  },
+  "quip": {
+    "vi": "Bám chắc, cả đoàn lên đường!",
+    "en": "Hold tight, team, let's fly!"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "vua-tuyet",
+  "order": 3,
+  "note": "sol-tram",
+  "mode": "major",
+  "rarityPct": 3,
+  "name": {
+    "vi": "Vua Tuyết",
+    "en": "The Snow King"
+  },
+  "desc": {
+    "vi": "Chưa ra lệnh mà cả xứ băng đã đứng nghiêm.",
+    "en": "Before a single command, the whole ice kingdom stands still."
+  },
+  "song": {
+    "title": "We Will Rock You",
+    "artist": "Queen"
+  },
+  "vibe": {
+    "celeb": "Barry White",
+    "why": {
+      "vi": "Trầm, dày, nói một câu là cả phòng im lặng",
+      "en": "Deep and rich, one word and the room goes quiet"
+    }
+  },
+  "quip": {
+    "vi": "Cả xứ băng, nghiêm!",
+    "en": "Whole ice kingdom, attention!"
+  }
+}
