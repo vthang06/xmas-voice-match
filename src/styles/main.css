@@ -773,3 +773,9 @@ body.is-portrait .show-meteors i { height: .5cqw; }
 body.res-card:not(.is-portrait) { overflow: hidden; height: 100dvh; }
 body.res-card:not(.is-portrait) .app { min-height: 0; padding: 18px 18px 0; }
 body.res-card:not(.is-portrait) #s-result { will-change: transform; }
+/* mã QR trên bảng ông già Noel (bản ngang): khách quét để chơi trên điện thoại */
+.poster .poster__qr { --s: 1; position: absolute; z-index: 9950; left: 12.8%; top: 68%; translate: -50% -50%; width: calc(10.4% * var(--s)); aspect-ratio: 1;
+  padding: calc(.35cqw * var(--s)); background: #FFFDF8; border: calc(.15cqw * var(--s)) solid #4A2C1C; border-radius: calc(.4cqw * var(--s)); pointer-events: none; }
+.poster .poster__qr svg { display: block; width: 100%; height: 100%; }
+body[data-screen="attract"] .poster__qr { visibility: visible; }
+body.is-portrait .poster__qr { display: none; }

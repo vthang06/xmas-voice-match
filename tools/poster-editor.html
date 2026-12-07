@@ -75,9 +75,9 @@ const ACC = [
   ["sparkle-1", "Lấp lánh 1"], ["sparkle-2", "Lấp lánh 2"], ["sparkle-3", "Lấp lánh 3"],
   ["logo-b", "Logo b."], ["santa-sign", "Ông già Noel cầm bảng"], ["gnome-blue", "Gnome xanh dương (kèn)"], ["gnome-pink", "Gnome hồng"], ["gnome-red", "Gnome đỏ"], ["gnome-yellow", "Gnome vàng (cốc)"], ["gnome-green", "Gnome xanh lá"], ["snowman", "Người tuyết"], ["snow-house-blue", "Nhà tuyết xanh dương"], ["snow-house-green", "Nhà tuyết xanh lá"], ["snow-house-red", "Nhà tuyết đỏ"],
 ];
-const NAMES = { line: "Thẻ câu nói", arch: "Khối nút ghi âm", "house-group": "Cụm nhà", shelf: "Kệ hàng", stall: "Gian hàng Gnome", title: "Chữ", hat: "Mũ len", bow: "Nơ đỏ", teaser: "Chữ luân phiên", start: "Nút bắt đầu", counter: "Dòng đếm", kicker: "Dòng Journey · Lều 1", scan: "Chữ quét QR", ...Object.fromEntries(ACC.map(([k, n]) => [k, n])) };
+const NAMES = { line: "Thẻ câu nói", arch: "Khối nút ghi âm", "house-group": "Cụm nhà", shelf: "Kệ hàng", stall: "Gian hàng Gnome", title: "Chữ", hat: "Mũ len", bow: "Nơ đỏ", teaser: "Chữ luân phiên", start: "Nút bắt đầu", counter: "Dòng đếm", kicker: "Dòng Journey · Lều 1", scan: "Chữ quét QR", signqr: "Mã QR trên bảng", ...Object.fromEntries(ACC.map(([k, n]) => [k, n])) };
 // khung chữ HTML (không vẽ vào poster): kích thước theo px trên poster 2880×1620 khi cỡ = 100%
-const BOXES = { teaser: { w: 260, h: 230 }, start: { w: 570, h: 110 }, counter: { w: 690, h: 68 }, kicker: { w: 720, h: 64 }, scan: { w: 330, h: 44 } };
+const BOXES = { teaser: { w: 260, h: 230 }, start: { w: 570, h: 110 }, counter: { w: 690, h: 68 }, kicker: { w: 720, h: 64 }, scan: { w: 330, h: 44 }, signqr: { w: 300, h: 300 } };
 // màn ghi âm: thẻ câu & khối nút ghi âm (đo trên trang game: ngang 520px × 2 đơn vị/px; dọc 330px × 4,15 đơn vị/px)
 Object.assign(BOXES, PORTRAIT ? { line: { w: 1371, h: 906 }, arch: { w: 1371, h: 1637 } } : { line: { w: 1040, h: 372 }, arch: { w: 1040, h: 692 } });
 const boxType = (l) => (l.box === true ? "teaser" : l.box);
@@ -95,6 +95,7 @@ const DEFAULT = [
   { id: "counter", box: "counter", x: 390, y: 1546, s: 1, r: 0, on: true },
   { id: "kicker", box: "kicker", x: 600, y: 190, s: 1, r: 0, on: true },
   { id: "scan", box: "scan", x: 363, y: 1250, s: 1, r: 0, on: false },
+  { id: "signqr", box: "signqr", x: 370, y: 1110, s: 1, r: 0, on: false },
 ];
 const KEY = RECORD ? `leu1-${LAYOUT_NAME}` : PORTRAIT ? "leu1-poster-layout-portrait" : "leu1-poster-layout-v2";
 const srcImgs = {}, base0 = (id) => id.split("#")[0];
@@ -147,6 +148,11 @@ function draw() {
           for (let a = Math.PI - 0.12; a > 0.1; a -= 0.21) { g.beginPath(); g.arc(Math.cos(a) * R, cy - Math.sin(a) * R, 9 * l.s, 0, 7); g.fillStyle = "#B83A3A"; g.fill(); }
           for (let sx = -w / 2 + 30 * l.s; sx < w / 2 - 20 * l.s; sx += 62 * l.s) { const rr = (14 + (Math.abs(Math.sin(sx)) * 16)) * l.s; g.beginPath(); g.ellipse(sx, h / 2, rr, rr * 0.7, 0, 0, 7); g.fillStyle = "#B9AFA4"; g.fill(); g.lineWidth = 4 * l.s; g.strokeStyle = "#4A2C1C"; g.stroke(); }
           g.restore(); }
+      } else if (boxType(l) === "signqr") {
+        g.fillStyle = "#FFFDF8"; g.fillRect(-w / 2, -h / 2, w, h);
+        g.fillStyle = "#3A2418"; const c = w / 7;
+        for (let yy = 0; yy < 7; yy++) for (let xx = 0; xx < 7; xx++) if ((xx * 3 + yy * 5) % 4 === 0 || ((xx < 2 || xx > 4) && (yy < 2 || yy > 4))) g.fillRect(-w / 2 + xx * c, -h / 2 + yy * c, c * 0.92, c * 0.92);
+        g.font = `800 ${Math.round(26 * l.s)}px "Be Vietnam Pro", sans-serif`; g.fillStyle = "#B83A3A"; g.fillText("QR", 0, 0);
       } else if (boxType(l) === "scan") {
         g.font = `800 ${Math.round(22.5 * l.s)}px "Be Vietnam Pro", sans-serif`; g.fillStyle = "#4A2C1C";
         g.fillText("Quét để chơi trên điện thoại", 0, 2 * l.s);

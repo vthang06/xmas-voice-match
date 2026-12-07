@@ -199,6 +199,13 @@ const RECORD_WANDER = {
   "gnome-blue": ["tree#3", "snowman#3"], "gnome-pink": ["tree#3", "snowman#3"], "gnome-yellow": ["tree#3", "snowman#3"],
   "gnome-red": ["tree#2", "tree"], // giữa 2 cây thông bên phải
 };
+// mã QR trên bảng ông già Noel: khách quét để chơi trên điện thoại (trỏ về địa chỉ web công khai)
+async function drawSignQR() {
+  const el = $("#poster-qr");
+  const url = settings.event.publicUrl || location.origin + location.pathname.replace(/[^/]*$/, "");
+  el.innerHTML = await QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#3A2418", light: "#FFFDF8" } });
+  el.setAttribute("aria-label", `${t("attract.scan")}: ${url}`);
+}
 function placeScene() {
   const { W, H } = G, frame = $(".poster__frame");
   document.body.classList.toggle("is-portrait", PORTRAIT);
@@ -210,7 +217,7 @@ function placeScene() {
     if (!layout) return;
     const box = layout.find((l) => l.id === "teaser");
     // nút bắt đầu & dòng đếm: tâm khung + cỡ chỉnh trong trang chỉnh
-    for (const [id, sel] of [["start", "#start-wrap"], ["counter", "#counter"], ["kicker", "#poster-kicker"], ["scan", "#poster-scan"]]) {
+    for (const [id, sel] of [["start", "#start-wrap"], ["counter", "#counter"], ["kicker", "#poster-kicker"], ["scan", "#poster-scan"], ["signqr", "#poster-qr"]]) {
       const b = layout.find((l) => l.id === id);
       if (b?.on) {
         Object.assign($(sel).style, { left: `${(b.x / W) * 100}%`, top: `${(b.y / H) * 100}%`, bottom: "auto", translate: "-50% -50%" });
@@ -268,6 +275,7 @@ function placeScene() {
 function init() {
   document.body.classList.toggle("is-kiosk", prefs.kiosk);
   placeScene();
+  drawSignQR();
   placeRecordStage();
   placeResultStage();
   addEventListener("resize", fitResult);
