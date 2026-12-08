@@ -17,9 +17,11 @@
 <path d="M191.0 222 Q200 231.9 209.0 222" fill="none" stroke="#4A2C1C" stroke-width="5"/>
 <path d="M136 200 a14 8 0 1 0 28 0 a14 8 0 1 0 -28 0 Z" fill="#F2A0B4"/>
 <path d="M236 200 a14 8 0 1 0 28 0 a14 8 0 1 0 -28 0 Z" fill="#F2A0B4"/>
+<g transform="translate(200 248) scale(0.85) translate(-200 -260)">
 <clipPath id="s72"><path d="M150 240 Q200 262 250 240 L252 256 Q200 280 148 256 Z"/></clipPath><path d="M150 240 Q200 262 250 240 L252 256 Q200 280 148 256 Z" fill="#A62F26"/><g clip-path="url(#s72)"><path d="M150 240 Q200 262 250 240 L252 256 Q200 280 148 256 Z" fill="#C9362E" transform="translate(-5 -4.2)"/></g><path d="M150 240 Q200 262 250 240 L252 256 Q200 280 148 256 Z" fill="none" stroke="#4A2C1C" stroke-width="6"/>
 <path d="M200 266 V274" fill="none" stroke="#4A2C1C" stroke-width="4"/>
 <clipPath id="s73"><path d="M187 286 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 Z"/></clipPath><path d="M187 286 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 Z" fill="#BF953B"/><g clip-path="url(#s73)"><path d="M187 286 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 Z" fill="#E9B949" transform="translate(-3 -2.5)"/></g><path d="M192.2 280.54 a2.86 1.95 0 1 0 5.72 0 a2.86 1.95 0 1 0 -5.72 0 Z" fill="#F1D48E" clip-path="url(#s73)"/><path d="M187 286 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 Z" fill="none" stroke="#4A2C1C" stroke-width="6"/>
 <path d="M192 290 H208" fill="none" stroke="#4A2C1C" stroke-width="4"/>
+</g>
 </g>
 </svg>
