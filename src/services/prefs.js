@@ -7,6 +7,7 @@ const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
 export const prefs = {
   get majorSd() { return read().majorSd ?? settings.analysis.majorSdSemitones; },
   get sound() { return read().sound ?? settings.sound.countdownDing; },
+  get music() { return read().music ?? settings.sound.music ?? true; },
   get kiosk() {
     const q = new URLSearchParams(location.search).get("kiosk");
     if (q === "1" || q === "0") return q === "1";
