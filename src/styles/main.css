@@ -493,9 +493,15 @@ body:not([data-screen="attract"]):not(.gn-dance):not(.gn-clap) .gn img { animati
 body[data-screen="attract"] { background: #F1E0CB; }
 body[data-screen="attract"] :is(.scene, .garland, .gnomes, .footer, .logo) { display: none; }
 body[data-screen="attract"] .screen--attract { visibility: hidden; }
-/* phủ kín màn hình: màn rộng hơn 16:9 cắt bớt phía trên (giữ tuyết + đường đi), màn hẹp hơn cắt đều hai bên */
+/* phủ kín màn hình: màn rộng hơn 16:9 cắt bớt phía trên (giữ tuyết + đường đi); màn hẹp hơn xem quy tắc ngay dưới */
 body[data-screen="attract"] .poster { display: block; position: fixed; inset: 0; z-index: 20; overflow: hidden; }
 .poster__frame { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: max(100vw, 177.78vh); width: max(100vw, 177.78dvh); aspect-ratio: 16 / 9; container-type: inline-size; }
+/* màn hẹp hơn 16:9 (MacBook 16:10, iPad 4:3, cửa sổ thu nhỏ): không cắt hai bên nữa (chữ tiêu đề bên trái, ngôi nhà bên phải),
+   chỉ cho xén tối đa 3% mỗi bên; khung ghim mép trên, phần thừa phía dưới lấp bằng màu tuyết cho liền với nền tuyết của poster */
+@media (max-aspect-ratio: 16/9) {
+  body:not(.is-portrait) .poster__frame { top: 0; bottom: auto; width: max(100vw, min(177.78vh, 106vw)); width: max(100vw, min(177.78dvh, 106vw)); }
+  body:not(.is-portrait)[data-screen="attract"] .poster { background: #FDFFFE; }
+}
 /* điện thoại (màn dọc): khung 9:16 phủ kín */
 /* điện thoại: khung 1:2 phủ kín, ghim mép dưới (màn ngắn hơn thì xén bớt vòng lá phía trên) */
 body.is-portrait .poster__frame { width: max(100vw, 50vh); width: max(100vw, 50dvh); aspect-ratio: 1 / 2; }
