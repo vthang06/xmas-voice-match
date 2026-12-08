@@ -15,6 +15,8 @@ import { NOTES, CHARACTERS, characterFor } from "./data/index.js";
 import { analyse } from "./audio/analyse.js";
 import { record, isSupported } from "./audio/recorder.js";
 import { ding, unlockAudio } from "./audio/ding.js";
+import { sfx, startAmbient, stopAmbient, startShowMusic, stopShowMusic, drumroll, fanfare, santaIn, bubble as sayPip } from "./audio/sfx.js";
+import { playVoice } from "./audio/voices.js";
 import { stats, rarityPct, tierOf } from "./services/stats.js";
 import { prefs } from "./services/prefs.js";
 import { buildLink, newPlayCode } from "./services/result-link.js";
@@ -92,6 +94,7 @@ function openRules() {
   wrap.classList.add("is-rules");
   card.hidden = false;
   card.classList.remove("is-in"); void card.offsetWidth; card.classList.add("is-in");
+  sfx.rules();
   clearTimeout(rulesTimer);
   rulesTimer = setTimeout(closeRules, 40000); // không ai bấm thì tự cất
 }
@@ -312,6 +315,7 @@ function show(id) {
   if (id !== "s-result") document.body.classList.remove("res-card");
   if (prev !== id) window.scrollTo({ top: 0, behavior: "instant" });
   setAmbientSnow(id === "s-attract");
+  if (id === "s-attract") startAmbient(); else stopAmbient();   // nhạc nền chỉ ở màn chờ; ghi âm phải im lặng
   if (id === "s-attract") { crowd?.start(); day?.start(); } else { crowd?.stop(); day?.stop(); sleigh?.stop(); closeRules(); }
   if (id === "s-attract") clearIdle(); else armIdle();
 }
@@ -389,6 +393,7 @@ let wiping = false;
 function goRecordSnow() {
   if (wiping) return;
   wiping = true;
+  stopAmbient(); sfx.wind();
   snowWipe(() => { goRecord({ newLine: true }); wiping = false; }, { reduce: reduceMotion.matches }); // mỗi lượt chơi một câu mới
 }
 function goRecord({ newLine = false } = {}) {
@@ -436,6 +441,7 @@ async function startRecording() {
   }
   state.recording = null;
   setBars(null);
+  sfx.recDone();
   setRec("analysing", t("countdown.sorting"), "");
   await sleep(30); // cho trạng thái kịp vẽ trước khi phân tích
   const cfg = { ...settings.analysis, majorSdSemitones: prefs.majorSd };
@@ -447,10 +453,12 @@ async function startRecording() {
   reveal(character, res.mode);
 }
 function showUnclear() {
+  sfx.oops();
   setRec("error", t("errors.unclear"), t("errors.unclearHint"));
   $("#btn-retry").hidden = false;
 }
 function showMicDenied() {
+  sfx.oops();
   setRec("error", t("errors.noMic"), t("errors.noMicHint"));
   $("#mic-steps").innerHTML = t("errors.noMicSteps").map((s) => `<li>${s}</li>`).join("");
   $("#mic-help").hidden = false;
@@ -487,6 +495,18 @@ function hideCountdown() {
 }
 
 /* ================= 5 · 6 · 7 Kết quả ================= */
+// âm thanh theo từng mốc của màn trình diễn
+function showCue(name, v, character, run) {
+  if (run !== state.revealRun) { stopShowMusic(0.2); return; }
+  if (name === "start") startShowMusic();
+  else if (name === "santa") santaIn();
+  else if (name === "say") sayPip();
+  else if (name === "dim") { stopShowMusic(0.8); drumroll(v); }
+  else if (name === "reveal") {
+    fanfare(v); sfx.confetti(v === 0);
+    state.voiced = run; playVoice(character, 0.9);          // nhân vật "lên tiếng" ngay sau kèn công bố
+  } else if (name === "end") stopShowMusic(0.4);
+}
 async function reveal(character, mode) {
   const run = ++state.revealRun;
   const st = await stats();
@@ -507,6 +527,7 @@ async function reveal(character, mode) {
     await runShow(resultShow, {
       characters: CHARACTERS, character, pct, tier, reduce: reduceMotion.matches, celebrate,
       isLive: () => run === state.revealRun,
+      cue: (name, v) => showCue(name, v, character, run),
       lines: {
         s1: t("show.s1", { tone: toneText(character, lang2).replace(/^Tone\s+/i, "") }), s2: t("show.s2", { song: songTitle(character) }),
         s3: t("show.s3", { celeb: character.vibe.celeb }), s4: t("show.s4"), skip: t("show.skip"),
@@ -521,16 +542,20 @@ async function reveal(character, mode) {
   armIdle(settings.flow.resultSeconds ?? 30);               // thẻ & mã QR ở lại 30 giây rồi mới về màn chờ
   const scr = $("#s-result");
   scr.classList.remove("phase-1", "phase-2", "phase-3"); void scr.offsetWidth;
-  scr.classList.add("phase-1");                           // thẻ phóng 94% → 100% + hiện dần (0,35 s)
+  scr.classList.add("phase-1");
+  sfx.card();
+  if (state.voiced !== run) { state.voiced = run; playVoice(character, 0.35); } // tua qua màn trình diễn: vẫn nghe giọng nhân vật                           // thẻ phóng 94% → 100% + hiện dần (0,35 s)
   const pctEl = $(".rarity__pct", scr);
   await sleep(300); if (run !== state.revealRun) return;
-  scr.classList.add("phase-2");                           // tên nhân vật hiện sau cùng, sớm hơn % ~0,3 s
+  scr.classList.add("phase-2");
+  sfx.name();                           // tên nhân vật hiện sau cùng, sớm hơn % ~0,3 s
   await sleep(300); if (run !== state.revealRun) return;
   countDownPct(pctEl, pct, run);                          // % đếm lùi 100 → số thật trong 0,8 s
   await sleep(Math.max(0, settings.flow.celebDelayMs - 600)); if (run !== state.revealRun) return;
-  if (!resultShow) { const r = $(".shelf", scr).getBoundingClientRect(); celebrate({ ultra: tier === 0, origin: { x: r.left + r.width / 2, y: r.top + r.height * .45 } }); }
+  if (!resultShow) { sfx.confetti(tier === 0); const r = $(".shelf", scr).getBoundingClientRect(); celebrate({ ultra: tier === 0, origin: { x: r.left + r.width / 2, y: r.top + r.height * .45 } }); }
   document.body.classList.add("gn-clap");
-  scr.classList.add("phase-3");                           // thẻ cùng vibe lật xuống + dải QR + nút kết thúc
+  scr.classList.add("phase-3");
+  sfx.flip();                           // thẻ cùng vibe lật xuống + dải QR + nút kết thúc
   // máy tại lều: nếu dải QR nằm dưới mép màn hình thì cuộn nhẹ để khách thấy mã QR mà không phải tự cuộn
   setTimeout(() => {
     if (run !== state.revealRun || !prefs.kiosk) return;
@@ -614,7 +639,7 @@ async function openAdmin() {
     [t("admin.backend"), (await stats()).name],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   $("#thr").value = prefs.majorSd; $("#thr-label").textContent = t("admin.threshold", { v: prefs.majorSd });
-  $("#snd").checked = prefs.sound; $("#kiosk").checked = prefs.kiosk;
+  $("#snd").checked = prefs.sound; $("#bgm").checked = prefs.music; $("#kiosk").checked = prefs.kiosk;
   $("#admin").showModal();
 }
 
@@ -649,8 +674,18 @@ function bind() {
     }
   });
   $("#qr-close").addEventListener("click", () => $("#qr-modal").close());
+  $("#result-card").addEventListener("click", (e) => {
+    const art = e.target.closest(".art");
+    if (!art || !state.result) return;
+    unlockAudio(); playVoice(state.result.character);
+    art.classList.remove("is-talking"); void art.offsetWidth; art.classList.add("is-talking");
+  });
+  // nút bấm: tiếng "bụp" nhẹ
+  ["#btn-newline", "#btn-retry", "#rules-close", "#qr-close", "#end-actions"].forEach((s) => $(s).addEventListener("click", (e) => { if (e.target.closest("button")) sfx.tap(); }));
+  // trình duyệt chỉ cho phát âm sau lần chạm đầu tiên: mở khoá ngay lần chạm đầu ở bất kỳ đâu
+  addEventListener("pointerdown", unlockAudio, { passive: true });
 
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setLang(b.dataset.lang); }));
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); sfx.tap(); setLang(b.dataset.lang); }));
   onLang((l) => {
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
     document.title = t("meta.title");
@@ -673,7 +708,8 @@ function bind() {
     if (taps >= 5) { taps = 0; openAdmin(); }
   });
   $("#thr").addEventListener("input", (e) => { prefs.set({ majorSd: +e.target.value }); $("#thr-label").textContent = t("admin.threshold", { v: e.target.value }); });
-  $("#snd").addEventListener("change", (e) => prefs.set({ sound: e.target.checked }));
+  $("#snd").addEventListener("change", (e) => { prefs.set({ sound: e.target.checked }); if (!e.target.checked) stopAmbient(); else if (state.screen === "s-attract") startAmbient(); });
+  $("#bgm").addEventListener("change", (e) => { prefs.set({ music: e.target.checked }); if (!e.target.checked) stopAmbient(); else if (state.screen === "s-attract") startAmbient(); });
   $("#kiosk").addEventListener("change", (e) => { prefs.set({ kiosk: e.target.checked }); document.body.classList.toggle("is-kiosk", e.target.checked); renderEnd(); });
   $("#admin-close").addEventListener("click", () => $("#admin").close());
 

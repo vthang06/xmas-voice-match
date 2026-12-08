@@ -14,6 +14,8 @@ import { parseLink } from "./services/result-link.js";
 import { garlandSVG } from "./ui/decor.js";
 import { resultCardHTML, vibeCardHTML } from "./ui/cards.js";
 import { renderShareImage, downloadOrShare } from "./ui/share-image.js";
+import { unlockAudio } from "./audio/engine.js";
+import { playVoice } from "./audio/voices.js";
 
 const $ = (s) => document.querySelector(s);
 const r = parseLink();
@@ -45,6 +47,13 @@ if (!c) {
       await downloadOrShare(blob, `leu1-${c.id}.png`, { share, title: t("memento.title") });
     } finally { btn.removeAttribute("aria-busy"); }
   };
+  // chạm vào hình nhân vật → nghe "giọng" của nhân vật
+  $("#result-card").addEventListener("click", (e) => {
+    const art = e.target.closest(".art");
+    if (!art) return;
+    unlockAudio(); playVoice(c);
+    art.classList.remove("is-talking"); void art.offsetWidth; art.classList.add("is-talking");
+  });
   $("#dl").addEventListener("click", (e) => go(false, e.currentTarget));
   $("#sh")?.addEventListener("click", (e) => go(true, e.currentTarget));
 }

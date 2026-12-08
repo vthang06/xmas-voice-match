@@ -32,7 +32,8 @@
   },
   "sound": {
     "countdownDing": true,
-    "volume": 0.18
+    "volume": 0.18,
+    "music": true
   },
   "event": {
     "hashtag": "#BVillage",

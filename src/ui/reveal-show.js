@@ -58,10 +58,12 @@ export function createShow(stage) {
   return { frame, $, bubble };
 }
 
-/** Chạy chuỗi trình diễn. opts: { characters, character, pct, tier, lines:{s1..s4,rare,tierText,skip}, celebrate, reduce, isLive } */
+/** Chạy chuỗi trình diễn. opts: { characters, character, pct, tier, lines:{s1..s4,rare,tierText,skip}, celebrate, reduce, isLive, cue }
+ *  cue(tên, giá trị): báo các mốc để phát âm thanh — start, santa, say, dim(ms), reveal(tier), end */
 export async function runShow(show, opts) {
   const { frame, $, bubble } = show;
   const { characters, character, pct, tier, lines, celebrate, reduce, isLive } = opts;
+  const cue = opts.cue || (() => {});
   frame.className = "show-frame";
   bubble.hidden = true;
   const reveal = $(".show-reveal");
@@ -120,6 +122,7 @@ export async function runShow(show, opts) {
   const say = (text) => {
     const s = $(".show-santa").getBoundingClientRect(), f = frame.getBoundingClientRect();
     showBubble(bubble, ((s.left + s.width * 0.3 - f.left) / f.width) * 100, ((s.top + s.height * 0.08 - f.top) / f.height) * 100, text, false, L.bubble);
+    cue("say");
     const words = text.split(" ");
     const p = bubble.querySelector("p");
     p.innerHTML = `<span class="ws">${words.map((w) => `<span class="w">${w}</span>`).join(" ")}</span>`;
@@ -132,8 +135,10 @@ export async function runShow(show, opts) {
 
   try {
     frame.classList.add("is-on");                       // 0 s: đêm hội
+    cue("start");
     if (!(await wait(2100))) return;
     frame.classList.add("santa-in");                    // 2,6 s: ông già Noel bước ra
+    cue("santa");
     if (!(await wait(450))) return;
     if (!(await wait(say(lines.s1)))) return;           // nhận xét tone
     if (!(await wait(say(lines.s2)))) return;           // bài hát
@@ -141,6 +146,7 @@ export async function runShow(show, opts) {
     // "Và nhân vật của bạn là…": đèn tối dần, vòng múa chậm dần rồi dừng
     const s4ms = say(lines.s4);
     frame.classList.add("dim");
+    cue("dim", s4ms);
     // quãng quay còn lại để nhân vật kết quả dừng ở góc π/2 (trước cây, chính giữa); quay ít nhất ~1 vòng cho hồi hộp
     const TAU = Math.PI * 2, need = (((Math.PI / 2 - chosen.a) * chosen.dir) % TAU + TAU) % TAU;
     for (const d of dancers) d.a0 = d.a;
@@ -149,6 +155,7 @@ export async function runShow(show, opts) {
     // ông già Noel xướng tên → nhân vật đứng giữa sân khấu, đèn rọi từ trên xuống, một mình nhảy múa
     say(`${lines.name}!`);
     frame.classList.add("spot-on");
+    cue("reveal", tier);
     chosen.el.classList.add("is-chosen-out");          // bản trong vòng lùi đi, bản to bước ra giữa sân khấu
     reveal.classList.add("pop", `tier-${tier}`);
     const a = $(".show-reveal__art").getBoundingClientRect();
@@ -167,6 +174,7 @@ export async function runShow(show, opts) {
     reveal.classList.add("rare");                       // ~11,2 s: độ hiếm
     await wait(2200);                                   // ~13,4 s → hiện thẻ
   } finally {
+    cue("end");
     clearInterval(typing);
     frame.removeEventListener("pointerdown", onSkip);
     cancelAnimationFrame(raf);
