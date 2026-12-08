@@ -2,18 +2,18 @@
   {
     "id": "shelf",
     "src": "/mood/edit/acc/shelf.png",
-    "x": 383,
-    "y": 1340,
-    "s": 1,
+    "x": 722,
+    "y": 1206,
+    "s": 0.5,
     "r": 0,
     "on": true
   },
   {
     "id": "stall",
     "src": "/mood/edit/acc/stall.png",
-    "x": 760,
-    "y": 1385,
-    "s": 1,
+    "x": 1030,
+    "y": 1228,
+    "s": 0.93,
     "r": 0,
     "on": true
   },
@@ -72,6 +72,15 @@
     "on": false
   },
   {
+    "id": "bags#2",
+    "src": "/mood/edit/acc/bags.png",
+    "x": 916,
+    "y": 1476,
+    "s": 0.2,
+    "r": 0,
+    "on": true
+  },
+  {
     "id": "tree",
     "src": "/mood/edit/acc/tree.png",
     "x": 1440,
@@ -79,6 +88,42 @@
     "s": 1,
     "r": 0,
     "on": false
+  },
+  {
+    "id": "tree#3",
+    "src": "/mood/edit/acc/tree.png",
+    "x": 1646,
+    "y": 1215,
+    "s": 0.3,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "tree#2",
+    "src": "/mood/edit/acc/tree.png",
+    "x": 1750,
+    "y": 1445,
+    "s": 0.62,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "tree#4",
+    "src": "/mood/edit/acc/tree.png",
+    "x": 2788,
+    "y": 1207,
+    "s": 0.32,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "tree#5",
+    "src": "/mood/edit/acc/tree.png",
+    "x": 1189,
+    "y": 1535,
+    "s": 0.32,
+    "r": 0,
+    "on": true
   },
   {
     "id": "stage",
@@ -90,6 +135,15 @@
     "on": false
   },
   {
+    "id": "stage#2",
+    "src": "/mood/edit/acc/stage.png",
+    "x": 683,
+    "y": 1431,
+    "s": 0.51,
+    "r": 0,
+    "on": true
+  },
+  {
     "id": "gnome-arch",
     "src": "/mood/edit/acc/gnome-arch.png",
     "x": 1440,
@@ -99,6 +153,15 @@
     "on": false
   },
   {
+    "id": "gnome-arch#2",
+    "src": "/mood/edit/acc/gnome-arch.png",
+    "x": 1435,
+    "y": 1491,
+    "s": 0.52,
+    "r": 0,
+    "on": true
+  },
+  {
     "id": "cajun-table",
     "src": "/mood/edit/acc/cajun-table.png",
     "x": 1440,
@@ -106,6 +169,15 @@
     "s": 1,
     "r": 0,
     "on": false
+  },
+  {
+    "id": "cajun-table#2",
+    "src": "/mood/edit/acc/cajun-table.png",
+    "x": 1190,
+    "y": 1381,
+    "s": 0.2,
+    "r": 0,
+    "on": true
   },
   {
     "id": "house",
@@ -171,6 +243,15 @@
     "on": false
   },
   {
+    "id": "sparkle-1#2",
+    "src": "/mood/edit/acc/sparkle-1.png",
+    "x": 2667,
+    "y": 755,
+    "s": 1,
+    "r": 0,
+    "on": true
+  },
+  {
     "id": "sparkle-2",
     "src": "/mood/edit/acc/sparkle-2.png",
     "x": 1440,
@@ -200,11 +281,11 @@
   {
     "id": "santa-sign",
     "src": "/mood/edit/acc/santa-sign.png",
-    "x": 1440,
-    "y": 810,
-    "s": 1,
+    "x": 290,
+    "y": 1239,
+    "s": 0.67,
     "r": 0,
-    "on": false
+    "on": true
   },
   {
     "id": "gnome-blue",
@@ -261,6 +342,33 @@
     "on": false
   },
   {
+    "id": "snowman#3",
+    "src": "/mood/edit/acc/snowman.png",
+    "x": 2821,
+    "y": 1419,
+    "s": 0.34,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "snowman#4",
+    "src": "/mood/edit/acc/snowman.png",
+    "x": 477,
+    "y": 1400,
+    "s": 0.2,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "snowman#2",
+    "src": "/mood/edit/acc/snowman.png",
+    "x": 1101,
+    "y": 1377,
+    "s": 0.2,
+    "r": 0,
+    "on": true
+  },
+  {
     "id": "snow-house-blue",
     "src": "/mood/edit/acc/snow-house-blue.png",
     "x": 1440,
@@ -268,6 +376,15 @@
     "s": 1,
     "r": 0,
     "on": false
+  },
+  {
+    "id": "snow-house-blue#2",
+    "src": "/mood/edit/acc/snow-house-blue.png",
+    "x": 1459,
+    "y": 1248,
+    "s": 0.28,
+    "r": 0,
+    "on": true
   },
   {
     "id": "snow-house-green",
@@ -279,6 +396,15 @@
     "on": false
   },
   {
+    "id": "snow-house-green#2",
+    "src": "/mood/edit/acc/snow-house-green.png",
+    "x": 1297,
+    "y": 1243,
+    "s": 0.3,
+    "r": 0,
+    "on": true
+  },
+  {
     "id": "snow-house-red",
     "src": "/mood/edit/acc/snow-house-red.png",
     "x": 1440,
@@ -286,6 +412,15 @@
     "s": 1,
     "r": 0,
     "on": false
+  },
+  {
+    "id": "snow-house-red#2",
+    "src": "/mood/edit/acc/snow-house-red.png",
+    "x": 1814,
+    "y": 1245,
+    "s": 0.27,
+    "r": 0,
+    "on": true
   },
   {
     "id": "lanes",
@@ -336,19 +471,19 @@
   {
     "id": "scan",
     "box": "scan",
-    "x": 363,
-    "y": 1250,
-    "s": 1,
+    "x": 377,
+    "y": 949,
+    "s": 1.14,
     "r": 0,
-    "on": false
+    "on": true
   },
   {
     "id": "signqr",
     "box": "signqr",
     "x": 379,
-    "y": 1138,
+    "y": 1174,
     "s": 1.08,
     "r": 0,
-    "on": false
+    "on": true
   }
 ]
