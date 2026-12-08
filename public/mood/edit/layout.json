@@ -200,11 +200,11 @@
   {
     "id": "santa-sign",
     "src": "/mood/edit/acc/santa-sign.png",
-    "x": 1440,
-    "y": 810,
-    "s": 1,
+    "x": 1250,
+    "y": 1215,
+    "s": 0.67,
     "r": 0,
-    "on": false
+    "on": true
   },
   {
     "id": "gnome-blue",
@@ -336,19 +336,19 @@
   {
     "id": "scan",
     "box": "scan",
-    "x": 363,
-    "y": 1250,
-    "s": 1,
+    "x": 1337,
+    "y": 925,
+    "s": 1.14,
     "r": 0,
-    "on": false
+    "on": true
   },
   {
     "id": "signqr",
     "box": "signqr",
-    "x": 379,
-    "y": 1138,
+    "x": 1339,
+    "y": 1150,
     "s": 1.08,
     "r": 0,
-    "on": false
+    "on": true
   }
 ]
