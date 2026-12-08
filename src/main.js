@@ -503,8 +503,8 @@ function showCue(name, v, character, run) {
   else if (name === "say") sayPip();
   else if (name === "dim") { stopShowMusic(0.8); drumroll(v); }
   else if (name === "reveal") {
-    fanfare(v); sfx.confetti(v === 0);
-    state.voiced = run; playVoice(character, 0.9);          // nhân vật "lên tiếng" ngay sau kèn công bố
+    fanfare(v);
+    state.voiced = run; playVoice(character, 1.5);          // nhân vật "lên tiếng" khi hợp âm công bố vừa lắng xuống
   } else if (name === "end") stopShowMusic(0.4);
 }
 async function reveal(character, mode) {
