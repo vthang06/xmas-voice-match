@@ -1,27 +1,45 @@
 [
   {
+    "id": "shelf",
+    "src": "/mood/edit/acc/shelf.png",
+    "x": 383,
+    "y": 1340,
+    "s": 1,
+    "r": 0,
+    "on": true
+  },
+  {
+    "id": "stall",
+    "src": "/mood/edit/acc/stall.png",
+    "x": 760,
+    "y": 1385,
+    "s": 1,
+    "r": 0,
+    "on": true
+  },
+  {
     "id": "house-group",
     "src": "/mood/edit/acc/house-group.png",
-    "x": 2211,
-    "y": 1131,
-    "s": 0.7,
+    "x": 2215,
+    "y": 1064,
+    "s": 0.8,
     "r": 0,
     "on": true
   },
   {
     "id": "title",
     "src": "/mood/edit/title.png",
-    "x": 606,
-    "y": 458,
-    "s": 0.7,
-    "r": -10,
+    "x": 601,
+    "y": 501,
+    "s": 0.72,
+    "r": -5.5,
     "on": true
   },
   {
     "id": "hat",
     "src": "/mood/edit/hat.png",
-    "x": 221,
-    "y": 367,
+    "x": 93,
+    "y": 389,
     "s": 0.63,
     "r": -26.5,
     "on": true
@@ -29,9 +47,9 @@
   {
     "id": "bow",
     "src": "/mood/edit/bow.png",
-    "x": 957,
-    "y": 456,
-    "s": 0.47,
+    "x": 1008,
+    "y": 526,
+    "s": 0.42,
     "r": -10,
     "on": true
   },
@@ -54,15 +72,6 @@
     "on": false
   },
   {
-    "id": "bags#2",
-    "src": "/mood/edit/acc/bags.png",
-    "x": 916,
-    "y": 1476,
-    "s": 0.2,
-    "r": 0,
-    "on": true
-  },
-  {
     "id": "tree",
     "src": "/mood/edit/acc/tree.png",
     "x": 1440,
@@ -70,42 +79,6 @@
     "s": 1,
     "r": 0,
     "on": false
-  },
-  {
-    "id": "tree#3",
-    "src": "/mood/edit/acc/tree.png",
-    "x": 1646,
-    "y": 1215,
-    "s": 0.3,
-    "r": 0,
-    "on": true
-  },
-  {
-    "id": "tree#2",
-    "src": "/mood/edit/acc/tree.png",
-    "x": 1750,
-    "y": 1445,
-    "s": 0.62,
-    "r": 0,
-    "on": true
-  },
-  {
-    "id": "tree#4",
-    "src": "/mood/edit/acc/tree.png",
-    "x": 2788,
-    "y": 1207,
-    "s": 0.32,
-    "r": 0,
-    "on": true
-  },
-  {
-    "id": "tree#5",
-    "src": "/mood/edit/acc/tree.png",
-    "x": 1189,
-    "y": 1535,
-    "s": 0.32,
-    "r": 0,
-    "on": true
   },
   {
     "id": "stage",
@@ -117,15 +90,6 @@
     "on": false
   },
   {
-    "id": "stage#2",
-    "src": "/mood/edit/acc/stage.png",
-    "x": 683,
-    "y": 1431,
-    "s": 0.51,
-    "r": 0,
-    "on": true
-  },
-  {
     "id": "gnome-arch",
     "src": "/mood/edit/acc/gnome-arch.png",
     "x": 1440,
@@ -135,15 +99,6 @@
     "on": false
   },
   {
-    "id": "gnome-arch#2",
-    "src": "/mood/edit/acc/gnome-arch.png",
-    "x": 1435,
-    "y": 1491,
-    "s": 0.52,
-    "r": 0,
-    "on": true
-  },
-  {
     "id": "cajun-table",
     "src": "/mood/edit/acc/cajun-table.png",
     "x": 1440,
@@ -151,15 +106,6 @@
     "s": 1,
     "r": 0,
     "on": false
-  },
-  {
-    "id": "cajun-table#2",
-    "src": "/mood/edit/acc/cajun-table.png",
-    "x": 1190,
-    "y": 1381,
-    "s": 0.2,
-    "r": 0,
-    "on": true
   },
   {
     "id": "house",
@@ -225,15 +171,6 @@
     "on": false
   },
   {
-    "id": "sparkle-1#2",
-    "src": "/mood/edit/acc/sparkle-1.png",
-    "x": 2667,
-    "y": 755,
-    "s": 1,
-    "r": 0,
-    "on": true
-  },
-  {
     "id": "sparkle-2",
     "src": "/mood/edit/acc/sparkle-2.png",
     "x": 1440,
@@ -252,13 +189,67 @@
     "on": false
   },
   {
-    "id": "teaser",
-    "box": true,
-    "x": 1895,
-    "y": 1000,
-    "s": 0.71,
+    "id": "logo-b",
+    "src": "/mood/edit/acc/logo-b.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
     "r": 0,
-    "on": true
+    "on": false
+  },
+  {
+    "id": "santa-sign",
+    "src": "/mood/edit/acc/santa-sign.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-blue",
+    "src": "/mood/edit/acc/gnome-blue.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-pink",
+    "src": "/mood/edit/acc/gnome-pink.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-red",
+    "src": "/mood/edit/acc/gnome-red.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-yellow",
+    "src": "/mood/edit/acc/gnome-yellow.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
+  },
+  {
+    "id": "gnome-green",
+    "src": "/mood/edit/acc/gnome-green.png",
+    "x": 1440,
+    "y": 810,
+    "s": 1,
+    "r": 0,
+    "on": false
   },
   {
     "id": "snowman",
@@ -270,33 +261,6 @@
     "on": false
   },
   {
-    "id": "snowman#3",
-    "src": "/mood/edit/acc/snowman.png",
-    "x": 2821,
-    "y": 1419,
-    "s": 0.34,
-    "r": 0,
-    "on": true
-  },
-  {
-    "id": "snowman#4",
-    "src": "/mood/edit/acc/snowman.png",
-    "x": 477,
-    "y": 1400,
-    "s": 0.2,
-    "r": 0,
-    "on": true
-  },
-  {
-    "id": "snowman#2",
-    "src": "/mood/edit/acc/snowman.png",
-    "x": 1101,
-    "y": 1377,
-    "s": 0.2,
-    "r": 0,
-    "on": true
-  },
-  {
     "id": "snow-house-blue",
     "src": "/mood/edit/acc/snow-house-blue.png",
     "x": 1440,
@@ -304,15 +268,6 @@
     "s": 1,
     "r": 0,
     "on": false
-  },
-  {
-    "id": "snow-house-blue#2",
-    "src": "/mood/edit/acc/snow-house-blue.png",
-    "x": 1459,
-    "y": 1248,
-    "s": 0.28,
-    "r": 0,
-    "on": true
   },
   {
     "id": "snow-house-green",
@@ -324,15 +279,6 @@
     "on": false
   },
   {
-    "id": "snow-house-green#2",
-    "src": "/mood/edit/acc/snow-house-green.png",
-    "x": 1297,
-    "y": 1243,
-    "s": 0.3,
-    "r": 0,
-    "on": true
-  },
-  {
     "id": "snow-house-red",
     "src": "/mood/edit/acc/snow-house-red.png",
     "x": 1440,
@@ -342,86 +288,59 @@
     "on": false
   },
   {
-    "id": "snow-house-red#2",
-    "src": "/mood/edit/acc/snow-house-red.png",
-    "x": 1814,
-    "y": 1245,
-    "s": 0.27,
-    "r": 0,
-    "on": true
-  },
-  {
-    "id": "shelf",
-    "src": "/mood/edit/acc/shelf.png",
-    "x": 722,
-    "y": 1206,
-    "s": 0.5,
-    "r": 0,
-    "on": true
-  },
-  {
-    "id": "stall",
-    "src": "/mood/edit/acc/stall.png",
-    "x": 1030,
-    "y": 1228,
-    "s": 0.93,
-    "r": 0,
-    "on": true
-  },
-  {
     "id": "lanes",
     "lanes": [
-      1288,
+      1290,
       1360,
-      1433,
-      1499,
-      1587
+      1430,
+      1500,
+      1575
     ]
+  },
+  {
+    "id": "teaser",
+    "box": true,
+    "x": 1851,
+    "y": 912,
+    "s": 0.8,
+    "r": 0,
+    "on": true
   },
   {
     "id": "start",
     "box": "start",
-    "x": 764,
-    "y": 664,
-    "s": 0.75,
+    "x": 737,
+    "y": 758,
+    "s": 0.95,
     "r": 0,
     "on": true
   },
   {
     "id": "counter",
     "box": "counter",
-    "x": 774,
-    "y": 774,
+    "x": 726,
+    "y": 882,
     "s": 1,
-    "r": 0,
-    "on": true
-  },
-  {
-    "id": "santa-sign",
-    "src": "/mood/edit/acc/santa-sign.png",
-    "x": 290,
-    "y": 1203,
-    "s": 0.67,
     "r": 0,
     "on": true
   },
   {
     "id": "kicker",
     "box": "kicker",
-    "x": 1447,
-    "y": 220,
-    "s": 0.55,
+    "x": 1479,
+    "y": 209,
+    "s": 0.61,
     "r": 0,
     "on": true
   },
   {
     "id": "scan",
     "box": "scan",
-    "x": 377,
-    "y": 913,
-    "s": 1.14,
+    "x": 363,
+    "y": 1250,
+    "s": 1,
     "r": 0,
-    "on": true
+    "on": false
   },
   {
     "id": "signqr",
@@ -430,6 +349,6 @@
     "y": 1138,
     "s": 1.08,
     "r": 0,
-    "on": true
+    "on": false
   }
 ]

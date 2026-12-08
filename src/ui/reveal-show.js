@@ -9,7 +9,7 @@ import { xmasTreeSVG } from "./xmas-tree.js";
 import { asset } from "../asset.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const WORD_MS = 230, HOLD_MS = 1800; // tốc độ "nói" của ông già Noel: mỗi từ 0,23 s, đọc xong giữ 1,8 s
+const WORD_MS = 180, HOLD_MS = 1200; // tốc độ "nói" của ông già Noel: mỗi từ 0,18 s, đọc xong giữ 1,2 s
 // toạ độ theo % khung (ngang 16:9, dọc 1:2)
 // toạ độ theo % khung (ngang 16:9, dọc 1:2) — nhìn xa: cây nhỏ lại, 2 vòng dân làng
 const L = PORTRAIT
@@ -132,9 +132,9 @@ export async function runShow(show, opts) {
 
   try {
     frame.classList.add("is-on");                       // 0 s: đêm hội
-    if (!(await wait(2600))) return;
+    if (!(await wait(2100))) return;
     frame.classList.add("santa-in");                    // 2,6 s: ông già Noel bước ra
-    if (!(await wait(600))) return;
+    if (!(await wait(450))) return;
     if (!(await wait(say(lines.s1)))) return;           // nhận xét tone
     if (!(await wait(say(lines.s2)))) return;           // bài hát
     if (!(await wait(say(lines.s3)))) return;           // người nổi tiếng (ghép cho vui)

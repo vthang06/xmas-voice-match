@@ -557,7 +557,7 @@ function renderResult(keepPhase = false) {
   $("#result-card").innerHTML = resultCardHTML(r.character, { pct: r.pct, tier: r.tier, lang, showPct: keepPhase });
   $("#vibe-card").innerHTML = vibeCardHTML(r.character, lang);
   r.link = buildLink({ characterId: r.character.id, pct: r.pct, time: r.time, lang, code: r.code });
-  drawQR($("#qr"), r.link, 200);
+  drawQR($("#qr"), r.link, 230);
   renderEnd();
 }
 async function drawQR(el, text, size) {
