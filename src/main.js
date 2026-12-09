@@ -38,6 +38,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 let crowd = null, day = null, sleigh = null;
+// Nhân vật chỉ bắt đầu đi dạo khi các lớp phụ kiện đã lên đủ: nếu không, họ đi trên ảnh dự phòng (đã in sẵn ông già Noel) nên trông như đứng trước ông.
+let sceneReady = false;
+const sceneDone = () => { sceneReady = true; if (state.screen === "s-attract") crowd?.start(); };
 
 const state = {
   screen: "s-attract",
@@ -217,7 +220,7 @@ function placeScene() {
   if (PORTRAIT) frame.querySelector(".poster__img").src = `${G.dir}base.png`;
   const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
   fetch(G.layout).then((r) => (r.ok ? r.json() : null)).then(async (layout) => {
-    if (!layout) return;
+    if (!layout) return sceneDone();
     const box = layout.find((l) => l.id === "teaser");
     // nút bắt đầu & dòng đếm: tâm khung + cỡ chỉnh trong trang chỉnh
     for (const [id, sel] of [["start", "#start-wrap"], ["counter", "#counter"], ["kicker", "#poster-kicker"], ["scan", "#poster-scan"], ["signqr", "#poster-qr"]]) {
@@ -237,7 +240,7 @@ function placeScene() {
     crowd?.setHouse(layout.find((l) => l.id === "house-group" && l.on));
     const parts = layout.filter((l) => !l.box && l.on && l.src);
     const [base, ...imgs] = await Promise.all([load(`${G.dir}base.png`), ...parts.map((l) => load(asset(l.src)))]);
-    if (!base || imgs.some((im) => !im)) return;
+    if (!base || imgs.some((im) => !im)) return sceneDone();
     const holder = document.createElement("div");
     holder.className = "scene-layers";
     holder.setAttribute("aria-hidden", "true");
@@ -272,7 +275,8 @@ function placeScene() {
     day = initDayCycle(frame, img, house, midnight);
     sleigh = initSleigh(frame, house, () => t("attract.merry"), day.sky);
     if (state.screen === "s-attract") day.start();
-  }).catch(() => {});
+    sceneDone();
+  }).catch(sceneDone);
 }
 
 function init() {
@@ -316,7 +320,7 @@ function show(id) {
   if (prev !== id) window.scrollTo({ top: 0, behavior: "instant" });
   setAmbientSnow(id === "s-attract");
   if (id === "s-attract") startAmbient(); else stopAmbient();   // nhạc nền chỉ ở màn chờ; ghi âm phải im lặng
-  if (id === "s-attract") { crowd?.start(); day?.start(); } else { crowd?.stop(); day?.stop(); sleigh?.stop(); closeRules(); }
+  if (id === "s-attract") { if (sceneReady) crowd?.start(); day?.start(); } else { crowd?.stop(); day?.stop(); sleigh?.stop(); closeRules(); }
   if (id === "s-attract") clearIdle(); else armIdle();
 }
 
