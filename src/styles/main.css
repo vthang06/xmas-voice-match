@@ -778,6 +778,8 @@ body.is-portrait .show-meteors i { height: .5cqw; }
 @keyframes tree-star { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
 @media (prefers-reduced-motion: reduce) { .show-tree .tl { animation: none; } }
 /* thẻ kết quả vừa 1 màn hình (bản ngang): không cuộn, nội dung tự thu nhỏ (JS fitResult) */
+/* màn kết quả không có chân trang & Gnome: bỏ phần chừa đáy để cuộn xuống là khít, không thừa khoảng trống */
+body[data-screen="result"] .app { padding-bottom: calc(var(--safe-b) + 20px); }
 body.res-card:not(.is-portrait) { overflow: hidden; height: 100dvh; }
 body.res-card:not(.is-portrait) .app { min-height: 0; padding: 18px 18px 0; }
 body.res-card:not(.is-portrait) #s-result { will-change: transform; }
