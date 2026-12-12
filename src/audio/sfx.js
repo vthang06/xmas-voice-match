@@ -110,9 +110,9 @@ export const bubble = () => {};
  * Mỗi màn một bài; chỉ phát khi bật cả "Âm thanh" lẫn "Nhạc nền". Nguồn & giấy phép: public/audio/NGUON.txt.
  * Màn ghi âm không có nhạc để không lẫn vào giọng khách. */
 const TRACKS = {
-  attract: { file: "attract-bells.mp3", vol: 0.35 },   // The Merry Bells of Speyer
-  intro: { file: "intro-merry.mp3", vol: 0.3 },        // We Wish You a Merry Christmas (nhạc cụ ảo)
-  show: { file: "show-merry.mp3", vol: 0.4 },          // We Wish You a Merry Christmas (ban nhạc)
+  attract: { file: "intro-merry.mp3", vol: 0.3 },      // We Wish You a Merry Christmas (nhạc cụ ảo)
+  intro: { file: "attract-bells.mp3", vol: 0.35 },      // The Merry Bells of Speyer
+  show: { file: "show-parade.mp3", vol: 0.4 },         // Parade of the Wooden Soldiers (ban nhạc)
   card: { file: "card-merry.mp3", vol: 0.35 },         // We Wish You a Merry Christmas (Alexander Nakarada)
 };
 const playing = {};

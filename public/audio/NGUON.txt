@@ -1,13 +1,13 @@
 Nhạc nền (không lời). Mỗi màn một bài; màn ghi âm im lặng.
 
-attract-bells.mp3 (màn chờ)
+attract-bells.mp3 (màn giới thiệu)
   "The Merry Bells of Speyer" – Stellar Brass, United States Air Force Band of the Rockies. Phạm vi công cộng (tác phẩm chính phủ Hoa Kỳ).
 
-intro-merry.mp3 (màn giới thiệu)
+intro-merry.mp3 (màn chờ)
   "We Wish You a Merry Christmas" (bản nhạc cụ ảo) – Pracchia-78, Wikimedia Commons. Phạm vi công cộng.
 
-show-merry.mp3 (màn trình diễn công bố)
-  "We Wish You a Merry Christmas" (2020) – Starlifter and Roots in Blue, United States Air Force Band of Mid-America. Phạm vi công cộng.
+show-parade.mp3 (màn trình diễn công bố, cắt 60 giây đầu)
+  "Parade of the Wooden Soldiers" – Concert Band, United States Air Force Band of Mid-America. Phạm vi công cộng (tác phẩm chính phủ Hoa Kỳ).
 
 card-merry.mp3 (thẻ kết quả)
   "Christmas Theme 2" – Alexander Nakarada (serpentsoundstudios.com). Giấy phép CC BY 4.0: BẮT BUỘC ghi tên tác giả (xem dòng ghi tên ở màn quản trị / chân trang).
