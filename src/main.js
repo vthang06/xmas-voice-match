@@ -15,7 +15,7 @@ import { NOTES, CHARACTERS, characterFor } from "./data/index.js";
 import { analyse } from "./audio/analyse.js";
 import { record, isSupported } from "./audio/recorder.js";
 import { ding, unlockAudio } from "./audio/ding.js";
-import { sfx, startAmbient, stopAmbient, startShowMusic, stopShowMusic, startCardMusic, stopCardMusic, drumroll, fanfare, santaIn, bubble as sayPip } from "./audio/sfx.js";
+import { sfx, startAmbient, stopAmbient, startShowMusic, stopShowMusic, startCardMusic, stopCardMusic, startIntroMusic, stopIntroMusic, drumroll, fanfare, santaIn, bubble as sayPip } from "./audio/sfx.js";
 import { playVoice } from "./audio/voices.js";
 import { stats, rarityPct, tierOf } from "./services/stats.js";
 import { prefs } from "./services/prefs.js";
@@ -319,7 +319,10 @@ function show(id) {
   if (id !== "s-result") { document.body.classList.remove("res-card"); stopCardMusic(); }
   if (prev !== id) window.scrollTo({ top: 0, behavior: "instant" });
   setAmbientSnow(id === "s-attract");
-  if (id === "s-attract") startAmbient(); else stopAmbient();   // nhạc nền chỉ ở màn chờ; ghi âm phải im lặng
+  // mỗi màn một bài nhạc; màn ghi âm im lặng để không lẫn vào giọng khách
+  if (id === "s-attract") startAmbient(); else stopAmbient();
+  if (id === "s-intro") startIntroMusic(); else stopIntroMusic();
+  if (id !== "s-result") stopShowMusic(0.3);
   if (id === "s-attract") { if (sceneReady) crowd?.start(); day?.start(); } else { crowd?.stop(); day?.stop(); sleigh?.stop(); closeRules(); }
   if (id === "s-attract") clearIdle(); else armIdle();
 }
@@ -713,8 +716,8 @@ function bind() {
     if (taps >= 5) { taps = 0; openAdmin(); }
   });
   $("#thr").addEventListener("input", (e) => { prefs.set({ majorSd: +e.target.value }); $("#thr-label").textContent = t("admin.threshold", { v: e.target.value }); });
-  $("#snd").addEventListener("change", (e) => { prefs.set({ sound: e.target.checked }); if (!e.target.checked) { stopAmbient(); stopCardMusic(0.2); } else if (state.screen === "s-attract") startAmbient(); });
-  $("#bgm").addEventListener("change", (e) => { prefs.set({ music: e.target.checked }); if (!e.target.checked) { stopAmbient(); stopCardMusic(0.2); } else if (state.screen === "s-attract") startAmbient(); });
+  $("#snd").addEventListener("change", (e) => { prefs.set({ sound: e.target.checked }); if (!e.target.checked) { stopAmbient(); stopIntroMusic(0.2); stopShowMusic(0.2); stopCardMusic(0.2); } else if (state.screen === "s-attract") startAmbient(); });
+  $("#bgm").addEventListener("change", (e) => { prefs.set({ music: e.target.checked }); if (!e.target.checked) { stopAmbient(); stopIntroMusic(0.2); stopShowMusic(0.2); stopCardMusic(0.2); } else if (state.screen === "s-attract") startAmbient(); });
   $("#kiosk").addEventListener("change", (e) => { prefs.set({ kiosk: e.target.checked }); document.body.classList.toggle("is-kiosk", e.target.checked); renderEnd(); });
   $("#admin-close").addEventListener("click", () => $("#admin").close());
 
