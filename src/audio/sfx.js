@@ -68,62 +68,9 @@ function loop({ bpm, beatsPerBar, bars, render, getOut, gain = 1 }) {
   };
 }
 
-/* ---------- nhạc nền màn chờ: hộp nhạc chơi "Jingle Bells" (nhạc dân gian, không bản quyền) ---------- */
 const C5 = 523.25, n = (s) => semi(C5, s);
-// [nốt (nửa cung so với Đô), số phách]; null = lặng
-const JINGLE = [
-  [[4, 1], [4, 1], [4, 2]], [[4, 1], [4, 1], [4, 2]], [[4, 1], [7, 1], [0, 1.5], [2, 0.5]], [[4, 4]],
-  [[5, 1], [5, 1], [5, 1.5], [5, 0.5]], [[5, 1], [4, 1], [4, 1], [4, 0.5], [4, 0.5]], [[4, 1], [2, 1], [2, 1], [4, 1]], [[2, 2], [7, 2]],
-  [[4, 1], [4, 1], [4, 2]], [[4, 1], [4, 1], [4, 2]], [[4, 1], [7, 1], [0, 1.5], [2, 0.5]], [[4, 4]],
-  [[5, 1], [5, 1], [5, 1.5], [5, 0.5]], [[5, 1], [4, 1], [4, 1], [4, 0.5], [4, 0.5]], [[7, 1], [7, 1], [5, 1], [2, 1]], [[0, 4]],
-];
-const ROOTS = [0, 0, 0, 0, 5, 0, 7, 7, 0, 0, 0, 0, 5, 0, 7, 0]; // hợp âm nền mỗi ô nhịp (I – IV – V)
-let ambient = null;
-export function startAmbient() {
-  if (ambient) return;
-  ambient = loop({
-    bpm: 92, beatsPerBar: 4, bars: JINGLE.length, getOut: musicOut, gain: 0.5,
-    render(o, t, bar, spb) {
-      let b = 0;
-      for (const [s, len] of JINGLE[bar]) { musicBox(o, n(s), t + b * spb, 0.12); b += len; }
-      const r = ROOTS[bar];
-      bass(o, semi(C5 / 4, r), t, 0.1, spb * 1.6);
-      musicBox(o, semi(C5 / 2, r + 7), t + spb * 2, 0.05);
-      if (bar % 4 === 3) jingle(o, t + spb * 3, 0.04);   // lục lạc nhẹ cuối mỗi câu
-    },
-  });
-}
-export function stopAmbient() { ambient?.stop(0.8); ambient = null; }
-
-/* ---------- nhạc màn trình diễn: "Deck the Halls" (nhạc dân gian) phối kiểu hộp nhạc + đàn dây gảy ---------- */
-// giai điệu đúng nhịp gốc: [nốt (nửa cung so với Đô 5), số phách]
-const DECK = [
-  [[7, 1.5], [5, 0.5], [4, 1], [2, 1]], [[0, 1], [2, 1], [4, 1], [0, 1]],
-  [[2, 0.5], [4, 0.5], [5, 0.5], [2, 0.5], [4, 1.5], [2, 0.5]], [[0, 1], [-1, 1], [0, 2]],
-];
-// hợp âm nền mỗi ô nhịp: [nốt gốc, các nốt trong hợp âm]
-const DECK_CH = [[0, [0, 4, 7]], [0, [0, 4, 7]], [7, [-5, -1, 2, 5]], [0, [0, 4, 7]]];
 /** đàn celesta: thân hộp nhạc + chút thuỷ tinh cho sáng, tiếng tròn không chói */
 const celesta = (o, f, t, vol) => { musicBox(o, f, t, vol); glass(o, f * 2, t, vol * 0.18); };
-/** lớp đệm êm: sóng sin vào chậm, nhả chậm */
-const pad = (o, f, t, dur, vol) => tone(o, { f, t, dur, vol, a: 0.25 });
-let dance = null;
-export function startShowMusic() {
-  stopShowMusic(0);
-  dance = loop({
-    bpm: 112, beatsPerBar: 4, bars: DECK.length, getOut: out, gain: 0.6,
-    render(o, t, bar, spb) {
-      let b = 0;
-      for (const [s, len] of DECK[bar]) { celesta(o, n(s), t + b * spb, 0.12); b += len; }
-      const [root, notes] = DECK_CH[bar];
-      notes.forEach((s) => pad(o, semi(C5 / 2, s), t, spb * 4, 0.022));
-      pluck(o, semi(C5 / 4, root), t, 0.12, spb * 1.2);                   // bass gảy nhịp 1 và 3
-      pluck(o, semi(C5 / 4, root + 7), t + spb * 2, 0.1, spb * 1.2);
-      jingle(o, t + spb, 0.022); jingle(o, t + spb * 3, 0.022);            // lục lạc khẽ ở phách 2 và 4
-    },
-  });
-}
-export function stopShowMusic(fade = 0.5) { dance?.stop(fade); dance = null; }
 
 /** hồi hộp trước khi công bố: trống định âm cuộn dần to + chuỗi nốt đi lên */
 export function drumroll(ms) {
@@ -159,31 +106,41 @@ export const santaIn = () => play((o, t) => { jingle(o, t, 0.05); jingle(o, t + 
 /** câu thoại: không phát gì (để nhạc nền và chữ tự nói); giữ hàm để dễ bật lại */
 export const bubble = () => {};
 
-/* ---------- nhạc thẻ kết quả: bản thu thật, không lời, thuộc phạm vi công cộng ----------
- * "Fum, Fum, Fum" – Ban nhạc Không quân Hoa Kỳ (Heritage of America Band), Wikimedia Commons (public domain).
- * Chỉ phát khi bật cả "Âm thanh" lẫn "Nhạc nền"; ghi nguồn trong public/audio/NGUON.txt. */
-const CARD_VOL = 0.4;
-let cardEl = null, cardFade = 0;
-const cardAudio = () => {
-  if (!cardEl) { cardEl = new Audio(asset("/audio/fum-fum-fum.mp3")); cardEl.loop = true; cardEl.preload = "none"; }
-  return cardEl;
+/* ---------- nhạc nền bằng bản thu thật (không lời, phạm vi công cộng / CC BY) ----------
+ * Mỗi màn một bài; chỉ phát khi bật cả "Âm thanh" lẫn "Nhạc nền". Nguồn & giấy phép: public/audio/NGUON.txt.
+ * Màn ghi âm không có nhạc để không lẫn vào giọng khách. */
+const TRACKS = {
+  attract: { file: "attract-bells.mp3", vol: 0.35 },   // The Merry Bells of Speyer
+  intro: { file: "intro-merry.mp3", vol: 0.3 },        // We Wish You a Merry Christmas (nhạc cụ ảo)
+  show: { file: "show-merry.mp3", vol: 0.4 },          // We Wish You a Merry Christmas (ban nhạc)
+  card: { file: "card-merry.mp3", vol: 0.35 },         // We Wish You a Merry Christmas (Alexander Nakarada)
 };
-const fadeCard = (to, secs, done) => {
-  clearInterval(cardFade);
-  const a = cardAudio(), from = a.volume, steps = Math.max(1, Math.round(secs * 20));
+const playing = {};
+const fadeTo = (a, to, secs, done) => {
+  clearInterval(a._fade);
+  const from = a.volume, steps = Math.max(1, Math.round(secs * 20));
   let i = 0;
-  cardFade = setInterval(() => {
+  a._fade = setInterval(() => {
     a.volume = Math.min(1, Math.max(0, from + ((to - from) * ++i) / steps));
-    if (i >= steps) { clearInterval(cardFade); done?.(); }
+    if (i >= steps) { clearInterval(a._fade); done?.(); }
   }, 50);
 };
-export function startCardMusic() {
-  if (!prefs.sound || !prefs.music) return;
-  const a = cardAudio();
-  a.volume = 0; a.currentTime = 0;
-  a.play().then(() => fadeCard(CARD_VOL, 1.2)).catch(() => {});   // bị chặn tự phát: im lặng, không báo lỗi
+function playTrack(name) {
+  if (!prefs.sound || !prefs.music || playing[name]) return;
+  const t = TRACKS[name], a = new Audio(asset(`/audio/${t.file}`));
+  a.loop = true; a.volume = 0; playing[name] = a;
+  a.play().then(() => { if (playing[name] === a) fadeTo(a, t.vol, 1.2); }).catch(() => { if (playing[name] === a) delete playing[name]; });
 }
-export function stopCardMusic(fade = 0.6) {
-  if (!cardEl || cardEl.paused) return;
-  fadeCard(0, fade, () => cardEl.pause());
+function stopTrack(name, fade = 0.6) {
+  const a = playing[name]; if (!a) return;
+  delete playing[name];
+  fadeTo(a, 0, fade, () => a.pause());
 }
+export const startAmbient = () => playTrack("attract");
+export const stopAmbient = (fade = 0.8) => stopTrack("attract", fade);
+export const startIntroMusic = () => playTrack("intro");
+export const stopIntroMusic = (fade = 0.6) => stopTrack("intro", fade);
+export const startShowMusic = () => playTrack("show");
+export const stopShowMusic = (fade = 0.5) => stopTrack("show", fade);
+export const startCardMusic = () => playTrack("card");
+export const stopCardMusic = (fade = 0.6) => stopTrack("card", fade);
