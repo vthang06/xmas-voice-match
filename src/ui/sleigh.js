@@ -24,7 +24,7 @@ const giftSVG = ([box, ribbon]) => `<svg viewBox="0 0 40 44" aria-hidden="true">
   <rect x="17" y="10" width="6" height="31" fill="${ribbon}" stroke="#4A2C1C" stroke-width="1.2"/>
 </svg>`;
 
-export function initSleigh(frame, house, text, sky = frame) {
+export function initSleigh(frame, house, text, sky = frame, hooks = {}) {
   const el = document.createElement("img");
   el.className = "sleigh";
   el.alt = "";
@@ -82,7 +82,7 @@ export function initSleigh(frame, house, text, sky = frame) {
       place(roofX, roofY, 0);
       if (t < FLY_IN + PARK - 4000) gift(now);
       if (!talked) {
-        talked = true;
+        talked = true; hooks.onTalk?.();
         // đầu đuôi khung chạm mũ ông già Noel (khoảng 30% từ mép trái hình, sát đỉnh)
         showBubble(bubble, roofX - SLEIGH_W * 0.2, roofY - SLEIGH_H * 0.92, text());
       }
@@ -94,12 +94,12 @@ export function initSleigh(frame, house, text, sky = frame) {
     } else { stop(); return; }
     raf = requestAnimationFrame(frameStep);
   }
-  function stop() { cancelAnimationFrame(raf); raf = 0; el.hidden = true; bubble.hidden = true; }
+  function stop() { if (raf) hooks.onEnd?.(); cancelAnimationFrame(raf); raf = 0; el.hidden = true; bubble.hidden = true; }
 
   return {
     run() {
       if (raf) return;
-      t0 = performance.now(); talked = false; el.hidden = false;
+      t0 = performance.now(); talked = false; el.hidden = false; hooks.onStart?.();
       raf = requestAnimationFrame(frameStep);
     },
     stop,

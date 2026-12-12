@@ -15,7 +15,7 @@ import { NOTES, CHARACTERS, characterFor } from "./data/index.js";
 import { analyse } from "./audio/analyse.js";
 import { record, isSupported } from "./audio/recorder.js";
 import { ding, unlockAudio } from "./audio/ding.js";
-import { sfx, startAmbient, stopAmbient, startShowMusic, stopShowMusic, startCardMusic, stopCardMusic, startIntroMusic, stopIntroMusic, drumroll, fanfare, santaIn, bubble as sayPip } from "./audio/sfx.js";
+import { sfx, startAmbient, stopAmbient, startShowMusic, stopShowMusic, duckAmbient, santaMerry, startCardMusic, stopCardMusic, startIntroMusic, stopIntroMusic, drumroll, fanfare, santaIn, bubble as sayPip } from "./audio/sfx.js";
 import { playVoice } from "./audio/voices.js";
 import { stats, rarityPct, tierOf } from "./services/stats.js";
 import { prefs } from "./services/prefs.js";
@@ -273,7 +273,11 @@ function placeScene() {
     const house = parts.find((l) => l.id === "house-group");
     day?.destroy(); sleigh?.destroy();
     day = initDayCycle(frame, img, house, midnight);
-    sleigh = initSleigh(frame, house, () => t("attract.merry"), day.sky);
+    sleigh = initSleigh(frame, house, () => t("attract.merry"), day.sky, {
+      onStart: () => duckAmbient(true),      // ông già Noel bay tới: nhạc nền nhỏ lại
+      onTalk: santaMerry,                    // đáp xuống mái nhà: "Ho ho ho! Merry Christmas!"
+      onEnd: () => duckAmbient(false),       // bay đi (hoặc bị ngắt): nhạc nền trở lại như cũ
+    });
     if (state.screen === "s-attract") day.start();
     sceneDone();
   }).catch(sceneDone);
