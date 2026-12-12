@@ -15,7 +15,7 @@ import { NOTES, CHARACTERS, characterFor } from "./data/index.js";
 import { analyse } from "./audio/analyse.js";
 import { record, isSupported } from "./audio/recorder.js";
 import { ding, unlockAudio } from "./audio/ding.js";
-import { sfx, startAmbient, stopAmbient, startShowMusic, stopShowMusic, drumroll, fanfare, santaIn, bubble as sayPip } from "./audio/sfx.js";
+import { sfx, startAmbient, stopAmbient, startShowMusic, stopShowMusic, startCardMusic, stopCardMusic, drumroll, fanfare, santaIn, bubble as sayPip } from "./audio/sfx.js";
 import { playVoice } from "./audio/voices.js";
 import { stats, rarityPct, tierOf } from "./services/stats.js";
 import { prefs } from "./services/prefs.js";
@@ -316,7 +316,7 @@ function show(id) {
     s.classList.toggle("is-on", on);
   });
   document.body.dataset.screen = id.replace("s-", "");
-  if (id !== "s-result") document.body.classList.remove("res-card");
+  if (id !== "s-result") { document.body.classList.remove("res-card"); stopCardMusic(); }
   if (prev !== id) window.scrollTo({ top: 0, behavior: "instant" });
   setAmbientSnow(id === "s-attract");
   if (id === "s-attract") startAmbient(); else stopAmbient();   // nhạc nền chỉ ở màn chờ; ghi âm phải im lặng
@@ -523,7 +523,7 @@ async function reveal(character, mode) {
   state.result.link = buildLink({ characterId: character.id, pct, time, lang, code });
 
   renderResult();
-  document.body.classList.remove("res-card");
+  document.body.classList.remove("res-card"); stopCardMusic(0.2);
   show("s-result");
   // màn trình diễn: đêm hội → ông già Noel nhận xét → công bố nhân vật & độ hiếm (≤ 15 s, chạm để tua)
   if (resultShow) {
@@ -541,6 +541,7 @@ async function reveal(character, mode) {
     if (run !== state.revealRun) return;
   }
   document.body.classList.add("res-card");                 // hiện thẻ nhân vật để tải về
+  startCardMusic();
   window.scrollTo(0, 0);
   fitResult(); setTimeout(fitResult, 120); setTimeout(fitResult, 1200);
   armIdle(settings.flow.resultSeconds ?? 30);               // thẻ & mã QR ở lại 30 giây rồi mới về màn chờ
@@ -712,8 +713,8 @@ function bind() {
     if (taps >= 5) { taps = 0; openAdmin(); }
   });
   $("#thr").addEventListener("input", (e) => { prefs.set({ majorSd: +e.target.value }); $("#thr-label").textContent = t("admin.threshold", { v: e.target.value }); });
-  $("#snd").addEventListener("change", (e) => { prefs.set({ sound: e.target.checked }); if (!e.target.checked) stopAmbient(); else if (state.screen === "s-attract") startAmbient(); });
-  $("#bgm").addEventListener("change", (e) => { prefs.set({ music: e.target.checked }); if (!e.target.checked) stopAmbient(); else if (state.screen === "s-attract") startAmbient(); });
+  $("#snd").addEventListener("change", (e) => { prefs.set({ sound: e.target.checked }); if (!e.target.checked) { stopAmbient(); stopCardMusic(0.2); } else if (state.screen === "s-attract") startAmbient(); });
+  $("#bgm").addEventListener("change", (e) => { prefs.set({ music: e.target.checked }); if (!e.target.checked) { stopAmbient(); stopCardMusic(0.2); } else if (state.screen === "s-attract") startAmbient(); });
   $("#kiosk").addEventListener("change", (e) => { prefs.set({ kiosk: e.target.checked }); document.body.classList.toggle("is-kiosk", e.target.checked); renderEnd(); });
   $("#admin-close").addEventListener("click", () => $("#admin").close());
 

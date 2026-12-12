@@ -3,6 +3,8 @@
  * Nguyên tắc: âm nhỏ, ngắn; im lặng hoàn toàn khi đang ghi âm để không lẫn vào giọng khách.
  */
 import { out, musicOut } from "./engine.js";
+import { prefs } from "../services/prefs.js";
+import { asset } from "../asset.js";
 import { semi, tone, bell, musicBox, marimba, glass, pluck, bass, noise, jingle, pop, sparkle } from "./synth.js";
 
 const at = (o, d = 0) => o.ctx.currentTime + d;
@@ -156,3 +158,32 @@ export function fanfare(tier = 2) {
 export const santaIn = () => play((o, t) => { jingle(o, t, 0.05); jingle(o, t + 0.18, 0.04); });
 /** câu thoại: không phát gì (để nhạc nền và chữ tự nói); giữ hàm để dễ bật lại */
 export const bubble = () => {};
+
+/* ---------- nhạc thẻ kết quả: bản thu thật, không lời, thuộc phạm vi công cộng ----------
+ * "Fum, Fum, Fum" – Ban nhạc Không quân Hoa Kỳ (Heritage of America Band), Wikimedia Commons (public domain).
+ * Chỉ phát khi bật cả "Âm thanh" lẫn "Nhạc nền"; ghi nguồn trong public/audio/NGUON.txt. */
+const CARD_VOL = 0.4;
+let cardEl = null, cardFade = 0;
+const cardAudio = () => {
+  if (!cardEl) { cardEl = new Audio(asset("/audio/fum-fum-fum.mp3")); cardEl.loop = true; cardEl.preload = "none"; }
+  return cardEl;
+};
+const fadeCard = (to, secs, done) => {
+  clearInterval(cardFade);
+  const a = cardAudio(), from = a.volume, steps = Math.max(1, Math.round(secs * 20));
+  let i = 0;
+  cardFade = setInterval(() => {
+    a.volume = Math.min(1, Math.max(0, from + ((to - from) * ++i) / steps));
+    if (i >= steps) { clearInterval(cardFade); done?.(); }
+  }, 50);
+};
+export function startCardMusic() {
+  if (!prefs.sound || !prefs.music) return;
+  const a = cardAudio();
+  a.volume = 0; a.currentTime = 0;
+  a.play().then(() => fadeCard(CARD_VOL, 1.2)).catch(() => {});   // bị chặn tự phát: im lặng, không báo lỗi
+}
+export function stopCardMusic(fade = 0.6) {
+  if (!cardEl || cardEl.paused) return;
+  fadeCard(0, fade, () => cardEl.pause());
+}
