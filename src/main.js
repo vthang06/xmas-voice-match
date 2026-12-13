@@ -259,11 +259,29 @@ function placeScene() {
     }
     // tiêu đề theo ngôn ngữ: bản EN đã vẽ sẵn mũ + nơ, nên ẩn mũ/nơ rời của bản VI
     const titleEl = holder.querySelector('[data-id="title"]'), viSrc = titleEl?.src;
+    // bản EN: mũ & nơ là hai lớp rời đặt theo toạ độ trong ảnh chữ EN (nên đi theo chữ khi chỉnh vị trí tiêu đề); bản VI dùng vị trí đã lưu trong layout
+    const tl = parts.find((l) => l.id === "title"), viW = imgs[parts.indexOf(tl)]?.naturalWidth;
+    const EN_W = 1276, EN_H = 594;
+    const EN_ADORN = {
+      hat: { px: [160, 88], s: 0.7, r: -22 },   // đội lên chữ W, nghiêng theo mép chữ
+      bow: { px: [1208, 326], s: 0.48, r: 32 },   // thắt ở góc trên dấu "?", đuôi rủ xuống
+    };
+    const placeAdorn = (el, en) => {
+      const l = parts.find((x) => x.id === el.dataset.id), a = EN_ADORN[el.dataset.id];
+      if (!en || !a || !tl || !viW) {
+        Object.assign(el.style, { display: "", left: `${(l.x / W) * 100}%`, top: `${(l.y / H) * 100}%`, width: `${((el.naturalWidth * l.s) / W) * 100}%`, transform: `translate(-50%, -50%) rotate(${l.r}deg)` });
+        return;
+      }
+      const k = (viW * tl.s) / EN_W, th = (tl.r * Math.PI) / 180;       // 1 điểm ảnh EN = k đơn vị poster
+      const u = (a.px[0] - EN_W / 2) * k, v = (a.px[1] - EN_H / 2) * k;
+      const x = tl.x + u * Math.cos(th) - v * Math.sin(th), y = tl.y + u * Math.sin(th) + v * Math.cos(th);
+      Object.assign(el.style, { display: "", left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${((el.naturalWidth * a.s * k) / W) * 100}%`, transform: `translate(-50%, -50%) rotate(${tl.r + a.r}deg)` });
+    };
     const applyTitleLang = () => {
       if (!titleEl) return;
       const en = getLang() === "en";
       titleEl.src = en ? asset("/mood/edit/title-en.png") : viSrc;
-      holder.querySelectorAll('[data-id^="hat"], [data-id^="bow"]').forEach((el) => { el.style.display = en ? "none" : ""; });
+      holder.querySelectorAll('[data-id="hat"], [data-id="bow"]').forEach((el) => placeAdorn(el, en));
     };
     applyTitleLang();
     onLang(applyTitleLang);
