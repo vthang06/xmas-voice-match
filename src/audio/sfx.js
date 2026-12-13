@@ -140,17 +140,21 @@ function stopTrack(name, fade = 0.6) {
 export function duckAmbient(down) {
   const a = playing.attract; if (a) fadeTo(a, down ? 0.04 : TRACKS.attract.vol, down ? 0.8 : 1.5);
 }
-/** ông già Noel đáp xuống mái nhà: lục lạc + giọng "Ho ho ho! Merry Christmas!" (giọng đọc có sẵn của trình duyệt, trầm & chậm) */
+/** ông già Noel đáp xuống mái nhà: phát lời chúc Giáng sinh (bản thu có sẵn, public/audio/santa-merry.mp3) */
+let santaVoice = null;
 export function santaMerry() {
-  play((o, t) => { jingle(o, t, 0.1); jingle(o, t + 0.35, 0.08); });
-  if (!prefs.sound || !("speechSynthesis" in window)) return;
-  try {
-    const u = new SpeechSynthesisUtterance("Ho, ho, ho! Merry Christmas!");
-    u.lang = "en-US"; u.pitch = 0.4; u.rate = 0.8; u.volume = 1;
-    const v = speechSynthesis.getVoices().find((x) => /^en[-_]US/i.test(x.lang) && /male|daniel|alex|fred|david|mark|guy/i.test(x.name)) || speechSynthesis.getVoices().find((x) => /^en/i.test(x.lang));
-    if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch { /* không có giọng đọc: chỉ còn tiếng lục lạc */ }
+  if (!prefs.sound) return;
+  stopSantaMerry();
+  santaVoice = new Audio(asset("/audio/santa-merry.mp3"));
+  santaVoice.volume = 1;
+  santaVoice.play().catch(() => {});   // bị chặn tự phát: im lặng
+}
+/** ông bay đi (hoặc bị ngắt giữa chừng): tắt dần lời chúc nếu còn đang phát */
+export function stopSantaMerry() {
+  const a = santaVoice; if (!a) return;
+  santaVoice = null;
+  if (a.ended || a.paused) return;
+  fadeTo(a, 0, 0.4, () => a.pause());
 }
 export const startAmbient = () => playTrack("attract");
 export const stopAmbient = (fade = 0.8) => stopTrack("attract", fade);
