@@ -11,3 +11,6 @@ show-parade.mp3 (màn trình diễn công bố, cắt 60 giây đầu)
 
 card-merry.mp3 (thẻ kết quả)
   "Christmas Theme 2" – Alexander Nakarada (serpentsoundstudios.com). Giấy phép CC BY 4.0: BẮT BUỘC ghi tên tác giả (xem dòng ghi tên ở màn quản trị / chân trang).
+
+santa-merry.mp3 (lời chúc của ông già Noel khi đậu trên mái nhà, 12 giờ đêm)
+  Cắt từ video do chủ dự án cung cấp (Downloads/v0f044gc0000ctlfuk7og65unthqff60.MP4). Chủ dự án chịu trách nhiệm về bản quyền đoạn âm thanh này.
