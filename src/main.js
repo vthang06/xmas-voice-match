@@ -624,8 +624,8 @@ function renderEnd() {
   const kiosk = prefs.kiosk, r = state.result;
   const btn = (id, cls, key) => `<button class="btn ${cls}" id="${id}" type="button">${t(key)}</button>`;
   $("#end-actions").innerHTML = kiosk
-    ? btn("btn-scan", "btn--primary btn--lg", "end.scanBig") + btn("btn-again", "btn--ghost btn--md", "end.again") + btn("btn-gift", "btn--ghost btn--md", "end.gift")
-    : btn("btn-save", "btn--primary btn--lg", "end.save") + (navigator.share ? btn("btn-share", "btn--ghost btn--md", "end.share") : "") + btn("btn-again", "btn--ghost btn--md", "end.again");
+    ? btn("btn-scan", "btn--primary btn--lg", "end.scanBig") + btn("btn-again", "btn--ghost btn--md", "end.again") + btn("btn-gift", "btn--ghost btn--md", "end.gift") + btn("btn-home", "btn--ghost btn--md", "end.home")
+    : btn("btn-save", "btn--primary btn--lg", "end.save") + (navigator.share ? btn("btn-share", "btn--ghost btn--md", "end.share") : "") + btn("btn-again", "btn--ghost btn--md", "end.again") + btn("btn-home", "btn--ghost btn--md", "end.home");
   $("#gift").hidden = !(kiosk && r?.gift);
   if (r?.gift) $("#gift-code").textContent = r.gift;
   $("#cta").innerHTML = t("end.cta").map((s) => `<li>${s.replace("{hashtag}", settings.event.hashtag).replace("{brand}", settings.event.brandTag)}</li>`).join("");
@@ -694,6 +694,7 @@ function bind() {
   $("#end-actions").addEventListener("click", (e) => {
     const id = e.target.closest("button")?.id;
     if (id === "btn-again") goRecord({ newLine: true });
+    else if (id === "btn-home") goAttract();      // về màn hình chờ
     else if (id === "btn-scan") { drawQR($("#qr-big"), state.result.link, 320); $("#qr-modal").showModal(); }
     else if (id === "btn-save") saveImage(false);
     else if (id === "btn-share") saveImage(true);
