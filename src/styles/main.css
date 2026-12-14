@@ -723,6 +723,9 @@ body.is-portrait .show-reveal__rare { font-size: 5.2cqw; } body.is-portrait .sho
 body.is-portrait .show-skip { font-size: 3.6cqw; padding: 1cqw 3cqw; }
 /* sau màn trình diễn: thẻ kết quả nổi trên nền đêm mờ */
 body.res-card[data-screen="result"] #s-result > * { display: revert !important; }
+/* "revert" ở trên biến khối .end thành block nên mất khoảng cách giữa nút và lời nhắn (nút cuối dính vào thẻ): giữ lại flex */
+body.res-card[data-screen="result"] #s-result > .end { display: flex !important; gap: 24px; }
+.end > .cta { align-self: stretch; }
 body.res-card[data-screen="result"] .app { z-index: 30; }
 body.res-card .show-frame { filter: brightness(.6) blur(2px); }
 body.res-card .show-skip, body.res-card .show-reveal { display: none; }
