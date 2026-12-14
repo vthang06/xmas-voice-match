@@ -112,7 +112,7 @@ export const bubble = () => {};
 const TRACKS = {
   attract: { file: "intro-merry.mp3", vol: 0.3 },      // We Wish You a Merry Christmas (nhạc cụ ảo)
   intro: { file: "attract-bells.mp3", vol: 0.35 },      // The Merry Bells of Speyer
-  show: { file: "show-merry.mp3", vol: 0.4 },          // We Wish You a Merry Christmas (ban nhạc)
+  show: { file: "show-carol.mp3", vol: 0.8 },          // Carol of the Bells (ban nhạc)
   card: { file: "card-merry.mp3", vol: 0.35 },         // We Wish You a Merry Christmas (Alexander Nakarada)
 };
 const playing = {};
