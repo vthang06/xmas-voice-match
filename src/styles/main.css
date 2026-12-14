@@ -725,6 +725,8 @@ body.is-portrait .show-skip { font-size: 3.6cqw; padding: 1cqw 3cqw; }
 body.res-card[data-screen="result"] #s-result > * { display: revert !important; }
 /* "revert" ở trên biến khối .end thành block nên mất khoảng cách giữa nút và lời nhắn (nút cuối dính vào thẻ): giữ lại flex */
 body.res-card[data-screen="result"] #s-result > .end { display: flex !important; gap: 24px; }
+/* cùng lý do: khung QR phải giữ flex cột thì mã QR mới nằm chính giữa */
+body.res-card[data-screen="result"] #s-result > .keep-strip { display: flex !important; }
 .end > .cta { align-self: stretch; }
 body.res-card[data-screen="result"] .app { z-index: 30; }
 body.res-card .show-frame { filter: brightness(.6) blur(2px); }
